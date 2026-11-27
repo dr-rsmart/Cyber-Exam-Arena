@@ -70,6 +70,7 @@ function mergeMasteryMonotonic(
 export function useGameSession(
   arenaRef: React.RefObject<ArenaScene | null>,
   activeProfileId: string | null = null,
+  timerReady = true,
 ) {
   const [gameState, setGameState] = useState<GameState>(() => {
     const params = new URLSearchParams(window.location.search);
@@ -308,7 +309,7 @@ export function useGameSession(
 
   // Discrete 10Hz timer tick (side effects dispatched OUTSIDE React state updater)
   useEffect(() => {
-    if (gameState.phase !== 'playing' || vaultSolved) return;
+    if (!timerReady || gameState.phase !== 'playing' || vaultSolved) return;
     const interval = window.setInterval(() => {
       const current = stateRef.current;
       const outcome = tickTimer(current, 0.1);
@@ -319,7 +320,7 @@ export function useGameSession(
       dispatchDomainEvents(outcome.events, current.campaignId);
     }, 100);
     return () => window.clearInterval(interval);
-  }, [gameState.phase, vaultSolved, dispatchDomainEvents]);
+  }, [timerReady, gameState.phase, vaultSolved, dispatchDomainEvents]);
 
   const handleSelectCampaign = useCallback(
     (nextCampaignId: CampaignId) => {

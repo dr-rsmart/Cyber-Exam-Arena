@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { ArenaLoadingScreen } from './components/ArenaLoadingScreen';
 import { GameHud } from './components/GameHud';
 import { ProfileSetupScreen, type AuthView } from './components/ProfileSetupScreen';
 import { StatusModal } from './components/StatusModal';
@@ -42,6 +43,19 @@ export default function App() {
   const [diagramZoomed, setDiagramZoomed] = useState(false);
   const [ledgerOpen, setLedgerOpen] = useState(false);
   const [webglError, setWebglError] = useState(false);
+  const [arenaReady, setArenaReady] = useState(false);
+  const [splashMounted, setSplashMounted] = useState(true);
+  const [loadProgress, setLoadProgress] = useState(30);
+  const [loadStatus, setLoadStatus] = useState('Initializing 3D renderer…');
+  const readySettledRef = useRef(false);
+
+  const markArenaReady = useCallback(() => {
+    if (readySettledRef.current) return;
+    readySettledRef.current = true;
+    setLoadProgress(100);
+    setLoadStatus('Arena ready');
+    setArenaReady(true);
+  }, []);
 
   // Persistent session flow: remain logged in on Main Menu until explicit Sign Out
   const [activeProfile, setActiveProfile] = useState<PlayerProfile | null>(() =>
@@ -89,7 +103,7 @@ export default function App() {
     handleToggleMute,
     handleTogglePause,
     handleResume,
-  } = useGameSession(arenaRef, activeProfile?.id ?? null);
+  } = useGameSession(arenaRef, activeProfile?.id ?? null, arenaReady);
 
   const fireRef = useRef(handleFireSlot);
   fireRef.current = handleFireSlot;
@@ -194,45 +208,103 @@ export default function App() {
     arenaRef.current?.setExternalHoveredSlot(null);
   }, [gameState.puzzle.id, gameState.phase]);
 
-  // Mount Three.js ArenaScene exactly once
+  // Unmount splash overlay cleanly once fade-out completes
+  useEffect(() => {
+    if (!arenaReady) return;
+    const timer = window.setTimeout(() => {
+      setSplashMounted(false);
+    }, 320);
+    return () => window.clearTimeout(timer);
+  }, [arenaReady]);
+
+  // Visibility-aware safety fallback so no browser can get stuck on the loading screen
+  useEffect(() => {
+    if (arenaReady) return;
+    let timer: number | null = null;
+
+    const scheduleFallback = () => {
+      if (timer !== null) window.clearTimeout(timer);
+      if (document.visibilityState !== 'visible') return;
+      timer = window.setTimeout(() => {
+        reportTelemetry('webgl', 'warn', '3D render readiness timed out; revealing UI');
+        markArenaReady();
+      }, 12000);
+    };
+
+    scheduleFallback();
+    document.addEventListener('visibilitychange', scheduleFallback);
+    return () => {
+      if (timer !== null) window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', scheduleFallback);
+    };
+  }, [arenaReady, markArenaReady]);
+
+  // Mount Three.js ArenaScene after first React splash paint so the icon & loader appear immediately
   useEffect(() => {
     const container = canvasMountRef.current;
     if (!container) return;
 
-    try {
-      const arena = new ArenaScene(container, {
-        onNodeClick: (slotIdx) => fireRef.current(slotIdx),
-        onNodeHoverChange: (slotIdx) => setHoveredSlot(slotIdx),
-        onWebGLContextLost: () => {
-          reportTelemetry('webgl', 'error', 'WebGL context lost in ArenaScene');
-          setWebglError(true);
-        },
-        onWebGLContextRestored: () => {
-          reportTelemetry('webgl', 'info', 'WebGL context restored in ArenaScene');
-          setWebglError(false);
-        },
-      });
-      arenaRef.current = arena;
-      arena.syncState({
-        campaignId: stateRef.current.campaignId,
-        phase: stateRef.current.phase,
-        sectorId: stateRef.current.sectorId,
-        options: stateRef.current.puzzle.options,
-        nodeStatuses: stateRef.current.nodeStatuses,
-        bossHp: stateRef.current.bossHp,
-      });
+    let cancelled = false;
+    let raf1 = 0;
+    let raf2 = 0;
+    let arena: ArenaScene | null = null;
 
-      return () => {
-        arena.dispose();
-        arenaRef.current = null;
-      };
-    } catch (err) {
-      reportTelemetry('webgl', 'error', 'Failed to initialize Three.js ArenaScene', {
-        error: err instanceof Error ? err.message : String(err),
+    raf1 = window.requestAnimationFrame(() => {
+      if (cancelled) return;
+      setLoadProgress(55);
+      setLoadStatus('Building The Quadratic City…');
+
+      raf2 = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        try {
+          arena = new ArenaScene(container, {
+            onNodeClick: (slotIdx) => fireRef.current(slotIdx),
+            onNodeHoverChange: (slotIdx) => setHoveredSlot(slotIdx),
+            onRenderReady: () => {
+              if (!cancelled) {
+                markArenaReady();
+              }
+            },
+            onWebGLContextLost: () => {
+              reportTelemetry('webgl', 'error', 'WebGL context lost in ArenaScene');
+              setWebglError(true);
+            },
+            onWebGLContextRestored: () => {
+              reportTelemetry('webgl', 'info', 'WebGL context restored in ArenaScene');
+              setWebglError(false);
+            },
+          });
+          arenaRef.current = arena;
+          arena.syncState({
+            campaignId: stateRef.current.campaignId,
+            phase: stateRef.current.phase,
+            sectorId: stateRef.current.sectorId,
+            options: stateRef.current.puzzle.options,
+            nodeStatuses: stateRef.current.nodeStatuses,
+            bossHp: stateRef.current.bossHp,
+          });
+          if (!readySettledRef.current) {
+            setLoadProgress(88);
+            setLoadStatus('Rendering first 3D frame…');
+          }
+        } catch (err) {
+          reportTelemetry('webgl', 'error', 'Failed to initialize Three.js ArenaScene', {
+            error: err instanceof Error ? err.message : String(err),
+          });
+          setWebglError(true);
+          markArenaReady();
+        }
       });
-      setWebglError(true);
-    }
-  }, [stateRef]);
+    });
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      arena?.dispose();
+      arenaRef.current = null;
+    };
+  }, [stateRef, markArenaReady]);
 
   // Push discrete game state changes into Three.js ArenaScene
   useEffect(() => {
@@ -338,6 +410,7 @@ export default function App() {
   }, []);
 
   useGameKeyboard({
+    disabled: !arenaReady,
     phase: gameState.phase,
     entryStage,
     hasDiagram: Boolean(gameState.puzzle.diagramId),
@@ -383,7 +456,7 @@ export default function App() {
       )}
 
       {/* Stage 1: Welcome Landing Page */}
-      {gameState.phase === 'title' && entryStage === 'welcome' && (
+      {arenaReady && gameState.phase === 'title' && entryStage === 'welcome' && (
         <WelcomeScreen
           existingProfile={activeProfile}
           onStart={handleWelcomeStart}
@@ -393,7 +466,7 @@ export default function App() {
       )}
 
       {/* Stage 2: Sign In / Sign Up / Forgot Password */}
-      {gameState.phase === 'title' && entryStage === 'profile' && (
+      {arenaReady && gameState.phase === 'title' && entryStage === 'profile' && (
         <ProfileSetupScreen
           activeProfile={activeProfile}
           mode={profileMode}
@@ -404,7 +477,7 @@ export default function App() {
       )}
 
       {/* Stage 3: Main Menu (Title Screen Overlay) */}
-      {gameState.phase === 'title' && entryStage === 'menu' && (
+      {arenaReady && gameState.phase === 'title' && entryStage === 'menu' && (
         <TitleScreen
           selectedCampaign={gameState.campaignId}
           selectedSector={selectedSector}
@@ -424,7 +497,7 @@ export default function App() {
       )}
 
       {/* Active Gameplay HUD */}
-      {gameState.phase !== 'title' && (
+      {arenaReady && gameState.phase !== 'title' && (
         <GameHud
           state={gameState}
           vaultSolved={vaultSolved}
@@ -447,24 +520,26 @@ export default function App() {
       )}
 
       {/* Pause / Sector Clear / Victory / Game Over Modals */}
-      <StatusModal
-        state={gameState}
-        mastery={mastery}
-        lastRunRankings={lastRunRankings}
-        onResume={handleResume}
-        onNextSector={handleNextSector}
-        onRestart={handleRestart}
-        onReturnTitle={() => {
-          setEntryStage('menu');
-          handleReturnTitle();
-        }}
-        onOpenLeaderboard={(board) =>
-          handleOpenLeaderboard(board ?? 'exam_mark', gameState.campaignId)
-        }
-      />
+      {arenaReady && (
+        <StatusModal
+          state={gameState}
+          mastery={mastery}
+          lastRunRankings={lastRunRankings}
+          onResume={handleResume}
+          onNextSector={handleNextSector}
+          onRestart={handleRestart}
+          onReturnTitle={() => {
+            setEntryStage('menu');
+            handleReturnTitle();
+          }}
+          onOpenLeaderboard={(board) =>
+            handleOpenLeaderboard(board ?? 'exam_mark', gameState.campaignId)
+          }
+        />
+      )}
 
       {/* Dual Leaderboard Modal (Exam Mark x Fastest Fingers) */}
-      {leaderboardOpen && (
+      {arenaReady && leaderboardOpen && (
         <Suspense fallback={null}>
           <LeaderboardModal
             open={leaderboardOpen}
@@ -475,6 +550,15 @@ export default function App() {
             onClose={() => setLeaderboardOpen(false)}
           />
         </Suspense>
+      )}
+
+      {/* Full-screen Game Icon Loading Splash until 3D Arena renders live frames */}
+      {splashMounted && (
+        <ArenaLoadingScreen
+          progress={loadProgress}
+          statusText={loadStatus}
+          exiting={arenaReady}
+        />
       )}
     </div>
   );

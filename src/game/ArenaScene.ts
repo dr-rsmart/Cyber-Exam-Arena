@@ -123,6 +123,8 @@ export class ArenaScene {
   // Loop management
   private frameId = 0;
   private lastTimestamp = 0;
+  private renderedFrames = 0;
+  private readyNotified = false;
   private disposed = false;
   private isCompactPortrait = false;
   private resizeObserver: ResizeObserver;
@@ -1225,6 +1227,13 @@ export class ArenaScene {
 
     this.updateScene(dt);
     this.renderer.render(this.scene, this.camera);
+
+    this.renderedFrames += 1;
+    // Notify once frame 1 has presented and frame 2 renders cleanly through the live loop
+    if (!this.readyNotified && this.renderedFrames >= 2) {
+      this.readyNotified = true;
+      this.callbacks.onRenderReady?.();
+    }
 
     if (this.isSoftwareGl) {
       this.afterDraw(this.tick);

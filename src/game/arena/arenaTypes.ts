@@ -72,6 +72,7 @@ export interface TrafficCar {
 export interface ArenaSceneCallbacks {
   onNodeClick: (slotIndex: number) => void;
   onNodeHoverChange: (slotIndex: number | null) => void;
+  onRenderReady?: () => void;
   onWebGLContextLost?: () => void;
   onWebGLContextRestored?: () => void;
 }

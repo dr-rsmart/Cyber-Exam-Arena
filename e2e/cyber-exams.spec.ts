@@ -37,11 +37,21 @@ test.describe('Cyber-Exam Arena Full-Stack E2E & Mobile Regression', () => {
 
   test('Sign Up, reload persistence, Classic Test Run, NSC P2 Geometry & 0px mobile overflow', async ({
     page,
+    request,
   }) => {
+    // Pre-React HTML serves the game icon loading splash immediately on initial response
+    const htmlRes = await request.get('/');
+    expect(htmlRes.status()).toBe(200);
+    const html = await htmlRes.text();
+    expect(html).toContain('id="boot-splash"');
+    expect(html).toContain('Cyber-Exam Arena emblem');
+
     const uniqueEmail = `e2e-${Date.now()}@academy.test`;
 
     await page.goto('/');
     await expect(page.getByTestId('welcome-screen')).toBeVisible();
+    await expect(page.getByTestId('arena-canvas')).toBeVisible();
+    await expect(page.getByTestId('arena-loading-screen')).toHaveCount(0);
     await page.locator('[data-welcome-start="true"]').click();
 
     await page.getByPlaceholder(/full name|display name/i).fill('E2E Scholar');

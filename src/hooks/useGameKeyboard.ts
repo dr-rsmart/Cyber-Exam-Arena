@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { EntryStage, GamePhase } from '../game/types';
 
 export interface GameKeyboardHandlers {
+  disabled?: boolean;
   phase: GamePhase;
   entryStage: EntryStage;
   hasDiagram: boolean;
@@ -37,6 +38,10 @@ export function useGameKeyboard(handlers: GameKeyboardHandlers): void {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.repeat) return;
       const h = handlersRef.current;
+
+      if (h.disabled) {
+        return;
+      }
 
       if (e.code === 'Escape' && h.leaderboardOpen) {
         e.preventDefault();
