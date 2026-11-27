@@ -13,18 +13,6 @@ export interface ShotOrigin {
   clientY: number;
 }
 
-export interface ArenaRenderer {
-  syncState(payload: ArenaSyncPayload): void;
-  triggerShotEffect(
-    slotIndex: number,
-    kind: 'correct' | 'wrong' | 'sector_clear' | 'timeout',
-    origin?: ShotOrigin,
-  ): void;
-  setVaultSolved(solved: boolean): void;
-  setExternalHoveredSlot(slotIndex: number | null): void;
-  dispose(): void;
-}
-
 export interface EnergyNodeRig {
   slotIndex: number;
   group: THREE.Group;

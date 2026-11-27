@@ -92,29 +92,6 @@
     0 24px 64px rgba(2, 9, 15, 0.72);
 }
 
-/* Mobile GPU performance: eliminate full-screen backdrop-filter blur readbacks on phones/touch */
-@media (max-width: 1023px), (pointer: coarse) {
-  .pps-glass {
-    background: linear-gradient(165deg, rgba(11, 31, 56, 0.94) 0%, rgba(6, 20, 36, 0.96) 100%);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: 0 8px 22px rgba(2, 9, 15, 0.5);
-  }
-
-  .pps-glass-elevated {
-    background: linear-gradient(165deg, rgba(13, 36, 64, 0.97) 0%, rgba(7, 24, 42, 0.98) 100%);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: 0 12px 32px rgba(2, 9, 15, 0.65);
-  }
-
-  .backdrop-blur-md,
-  .backdrop-blur-\[3px\] {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-}
-
 .pps-gold-cta {
   background: linear-gradient(135deg, #c9ae6d 0%, #b09555 52%, #9a7e40 100%);
   color: #030c15;
