@@ -1,0 +1,26 @@
+# Cargo build configuration for Cyber Exams (Bevy ECS)
+#
+# By default, native builds use each platform's standard system linker
+# (MSVC `link.exe` on Windows, `cc` on Linux/macOS) so `cargo check` and
+# `cargo build` work reliably out of the box without requiring extra
+# external linker binaries.
+#
+# Optional local linker speedups (uncomment locally if installed):
+#
+# Windows (MSVC + LLVM lld-link):
+# [target.x86_64-pc-windows-msvc]
+# linker = "rust-lld.exe"
+#
+# Linux (clang + mold or lld):
+# [target.x86_64-unknown-linux-gnu]
+# linker = "clang"
+# rustflags = ["-C", "link-arg=-fuse-ld=lld"] # or -fuse-ld=mold
+#
+# macOS (lld via homebrew llvm or zld):
+# [target.aarch64-apple-darwin]
+# rustflags = ["-C", "link-arg=-fuse-ld=/opt/homebrew/opt/llvm/bin/ld64.lld"]
+
+[target.wasm32-unknown-unknown]
+# WebAssembly builds target WebGL2 via Bevy's `webgl2` feature in `cyber_app`
+# and are bundled/served using Trunk (`Trunk.toml`).
+rustflags = []

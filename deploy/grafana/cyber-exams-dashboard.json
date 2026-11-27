@@ -1,0 +1,81 @@
+{
+  "title": "Cyber-Exam Arena — Stress & Production Telemetry",
+  "uid": "cyber-exam-arena-stress-v1",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "HTTP Request Rate (RPS) by Status",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum by (status) (rate(cyber_http_requests_total[1m]))",
+          "legendFormat": "HTTP {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "HTTP Latency p95 / p99 (ms) — Abort Gate 3000ms",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(cyber_http_request_duration_ms_bucket[1m])) by (le))",
+          "legendFormat": "p95 (ms)"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum(rate(cyber_http_request_duration_ms_bucket[1m])) by (le))",
+          "legendFormat": "p99 (ms)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "PostgreSQL Pool (Total / Idle / Waiting)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "cyber_pg_pool_connections",
+          "legendFormat": "{{state}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Active SSE Streams & Event Loop p99 Lag (ms)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "cyber_sse_clients_active",
+          "legendFormat": "Active SSE Clients"
+        },
+        {
+          "expr": "cyber_event_loop_lag_p99_ms",
+          "legendFormat": "Event Loop p99 (ms)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Node RSS / Heap Memory (MB)",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 16 },
+      "targets": [
+        {
+          "expr": "cyber_process_resident_memory_bytes / 1048576",
+          "legendFormat": "RSS (MB)"
+        },
+        {
+          "expr": "cyber_process_heap_used_bytes / 1048576",
+          "legendFormat": "Heap Used (MB)"
+        }
+      ]
+    }
+  ]
+}

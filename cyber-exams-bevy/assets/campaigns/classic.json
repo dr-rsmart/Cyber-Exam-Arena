@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "id": "classic",
+  "code": "CLASSIC ARENA",
+  "name": "Quadratic City · Classic Arena",
+  "short_name": "Classic Arena",
+  "subtitle": "Original 4-sector synthwave campaign from linear relays to the Citadel Boss Core.",
+  "badge": "4 SECTORS · ORIGINAL",
+  "aliases": [
+    "classic"
+  ],
+  "unlock_all_sectors": false,
+  "restore_integrity_between_sectors": false,
+  "sectors": [
+    {
+      "index": 1,
+      "code": "SECTOR 01",
+      "name": "Linear Foundations",
+      "subtitle": "Isolate the variable to synchronize the district relay.",
+      "focus": "Linear Equations",
+      "puzzle_count": 3,
+      "time_limit_sec": null,
+      "accent_hex": "#3DC5BD",
+      "secondary_hex": "#1E5C8A",
+      "is_boss": false,
+      "puzzles": [
+        {
+          "id": "lin-1",
+          "category_label": "Linear Equation",
+          "prompt_label": "Solve for x",
+          "equation_display": "2x + 6 = 14",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            4
+          ],
+          "distractors": [
+            10,
+            3,
+            -4,
+            7,
+            8
+          ],
+          "hint_steps": [
+            "Subtract 6 from both sides: 2x = 14 - 6",
+            "Simplify the right side: 2x = 8",
+            "Divide both sides by 2: x = 8 / 2 = 4"
+          ]
+        },
+        {
+          "id": "lin-2",
+          "category_label": "Linear Equation",
+          "prompt_label": "Solve for x",
+          "equation_display": "3x - 5 = 10",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            5
+          ],
+          "distractors": [
+            2,
+            -5,
+            15,
+            4,
+            6
+          ],
+          "hint_steps": [
+            "Add 5 to both sides: 3x = 10 + 5",
+            "Simplify the right side: 3x = 15",
+            "Divide both sides by 3: x = 15 / 3 = 5"
+          ]
+        },
+        {
+          "id": "lin-3",
+          "category_label": "Linear Equation",
+          "prompt_label": "Solve for x",
+          "equation_display": "4(x - 2) = 20",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            7
+          ],
+          "distractors": [
+            5,
+            3,
+            9,
+            -3,
+            6
+          ],
+          "hint_steps": [
+            "Divide both sides by 4: x - 2 = 20 / 4",
+            "Simplify: x - 2 = 5",
+            "Add 2 to both sides: x = 5 + 2 = 7"
+          ]
+        },
+        {
+          "id": "lin-4",
+          "category_label": "Linear Equation",
+          "prompt_label": "Solve for x",
+          "equation_display": "5x + 8 = 3x + 24",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            8
+          ],
+          "distractors": [
+            4,
+            16,
+            6,
+            -8,
+            12
+          ],
+          "hint_steps": [
+            "Subtract 3x from both sides: 2x + 8 = 24",
+            "Subtract 8 from both sides: 2x = 16",
+            "Divide by 2: x = 8"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "code": "SECTOR 02",
+      "name": "The Quadratic Gate",
+      "subtitle": "Factor the parabola and lock both harmonic roots to open the gate.",
+      "focus": "Dual-Root Quadratics",
+      "puzzle_count": 3,
+      "time_limit_sec": null,
+      "accent_hex": "#B09555",
+      "secondary_hex": "#D1B675",
+      "is_boss": false,
+      "puzzles": [
+        {
+          "id": "quad-1",
+          "category_label": "Quadratic Gate",
+          "prompt_label": "Lock both roots (x₁, x₂)",
+          "equation_display": "x² + 3x - 4 = 0",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            1,
+            -4
+          ],
+          "distractors": [
+            -1,
+            4,
+            2,
+            -3
+          ],
+          "hint_steps": [
+            "Find two numbers that multiply to -4 and add to +3: (+4 and -1)",
+            "Factor the quadratic: (x + 4)(x - 1) = 0",
+            "Set each factor to zero: x + 4 = 0 → x = -4, and x - 1 = 0 → x = 1"
+          ]
+        },
+        {
+          "id": "quad-2",
+          "category_label": "Quadratic Gate",
+          "prompt_label": "Lock both roots (x₁, x₂)",
+          "equation_display": "x² - 5x + 6 = 0",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            2,
+            3
+          ],
+          "distractors": [
+            -2,
+            -3,
+            6,
+            1
+          ],
+          "hint_steps": [
+            "Find two numbers that multiply to +6 and add to -5: (-2 and -3)",
+            "Factor the quadratic: (x - 2)(x - 3) = 0",
+            "Set each factor to zero: x = 2 and x = 3"
+          ]
+        },
+        {
+          "id": "quad-3",
+          "category_label": "Quadratic Gate",
+          "prompt_label": "Lock both roots (x₁, x₂)",
+          "equation_display": "x² - 2x - 8 = 0",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            4,
+            -2
+          ],
+          "distractors": [
+            -4,
+            2,
+            8,
+            -1
+          ],
+          "hint_steps": [
+            "Find two numbers that multiply to -8 and add to -2: (-4 and +2)",
+            "Factor the quadratic: (x - 4)(x + 2) = 0",
+            "Set each factor to zero: x = 4 and x = -2"
+          ]
+        },
+        {
+          "id": "quad-4",
+          "category_label": "Quadratic Gate",
+          "prompt_label": "Lock both roots (x₁, x₂)",
+          "equation_display": "x² + x - 12 = 0",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            3,
+            -4
+          ],
+          "distractors": [
+            -3,
+            4,
+            6,
+            -2
+          ],
+          "hint_steps": [
+            "Find two numbers that multiply to -12 and add to +1: (+4 and -3)",
+            "Factor the quadratic: (x + 4)(x - 3) = 0",
+            "Set each factor to zero: x = -4 and x = 3"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "code": "SECTOR 03",
+      "name": "Exponential & Function Surge",
+      "subtitle": "Stabilize logarithmic and exponential pulses before the timer surges.",
+      "focus": "Timed Exponentials & Logs",
+      "puzzle_count": 3,
+      "time_limit_sec": 28,
+      "accent_hex": "#6B7CF5",
+      "secondary_hex": "#3DC5BD",
+      "is_boss": false,
+      "puzzles": [
+        {
+          "id": "exp-1",
+          "category_label": "Logarithmic Surge",
+          "prompt_label": "Solve for x",
+          "equation_display": "log₂(x) = 5",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            32
+          ],
+          "distractors": [
+            10,
+            25,
+            16,
+            64,
+            7
+          ],
+          "hint_steps": [
+            "Rewrite log_b(x) = y in exponential form: b^y = x",
+            "Here base b = 2 and exponent y = 5, so x = 2⁵",
+            "Evaluate 2 × 2 × 2 × 2 × 2 = 32"
+          ]
+        },
+        {
+          "id": "exp-2",
+          "category_label": "Exponential Surge",
+          "prompt_label": "Solve for x",
+          "equation_display": "3ˣ = 81",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            4
+          ],
+          "distractors": [
+            3,
+            5,
+            27,
+            9,
+            2
+          ],
+          "hint_steps": [
+            "Express 81 as a power of 3: 3¹ = 3, 3² = 9, 3³ = 27, 3⁴ = 81",
+            "Rewrite equation as 3ˣ = 3⁴",
+            "Match exponents: x = 4"
+          ]
+        },
+        {
+          "id": "exp-3",
+          "category_label": "Function Surge",
+          "prompt_label": "Solve for x",
+          "equation_display": "2ˣ⁺¹ = 32",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            4
+          ],
+          "distractors": [
+            5,
+            3,
+            6,
+            16,
+            2
+          ],
+          "hint_steps": [
+            "Rewrite 32 as a power of 2: 32 = 2⁵",
+            "Set the exponents equal: x + 1 = 5",
+            "Subtract 1 from both sides: x = 4"
+          ]
+        },
+        {
+          "id": "exp-4",
+          "category_label": "Logarithmic Surge",
+          "prompt_label": "Solve for x",
+          "equation_display": "log₃(x) = 3",
+          "secondary_line": null,
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            27
+          ],
+          "distractors": [
+            9,
+            6,
+            81,
+            12,
+            3
+          ],
+          "hint_steps": [
+            "Convert log₃(x) = 3 to exponential form: x = 3³",
+            "Multiply 3 × 3 × 3 = 27",
+            "Therefore x = 27"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "code": "SECTOR 04",
+      "name": "Boss Core: Systems & Calculus",
+      "subtitle": "Shatter the Citadel Core with linear systems and derivative evaluations.",
+      "focus": "Systems & Derivatives",
+      "puzzle_count": 4,
+      "time_limit_sec": 36,
+      "accent_hex": "#D95338",
+      "secondary_hex": "#B09555",
+      "is_boss": true,
+      "puzzles": [
+        {
+          "id": "boss-1",
+          "category_label": "Linear System",
+          "prompt_label": "Solve the system for x",
+          "equation_display": "x + y = 9  ,  x - y = 3",
+          "secondary_line": "Target variable: x",
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            6
+          ],
+          "distractors": [
+            3,
+            5,
+            4,
+            12,
+            2
+          ],
+          "hint_steps": [
+            "Add both equations together to eliminate y: (x + y) + (x - y) = 9 + 3",
+            "Combine like terms: 2x = 12",
+            "Divide both sides by 2: x = 6"
+          ]
+        },
+        {
+          "id": "boss-2",
+          "category_label": "Calculus Derivative",
+          "prompt_label": "Evaluate f'(3)",
+          "equation_display": "f(x) = x² + 4x",
+          "secondary_line": "Find f'(3)",
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            10
+          ],
+          "distractors": [
+            21,
+            7,
+            13,
+            6,
+            14
+          ],
+          "hint_steps": [
+            "Apply the Power Rule d/dx(xⁿ) = n·xⁿ⁻¹ to get f'(x) = 2x + 4",
+            "Substitute x = 3 into the derivative: f'(3) = 2(3) + 4",
+            "Compute 6 + 4 = 10"
+          ]
+        },
+        {
+          "id": "boss-3",
+          "category_label": "Linear System",
+          "prompt_label": "Solve the system for y",
+          "equation_display": "2x + y = 13  ,  x + y = 8",
+          "secondary_line": "Target variable: y",
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            3
+          ],
+          "distractors": [
+            5,
+            4,
+            2,
+            6,
+            8
+          ],
+          "hint_steps": [
+            "Subtract the second equation from the first: (2x + y) - (x + y) = 13 - 8",
+            "This gives x = 5",
+            "Substitute x = 5 into x + y = 8: 5 + y = 8 → y = 3"
+          ]
+        },
+        {
+          "id": "boss-4",
+          "category_label": "Calculus Derivative",
+          "prompt_label": "Evaluate f'(2)",
+          "equation_display": "f(x) = 2x³ - 5x + 1",
+          "secondary_line": "Find f'(2)",
+          "exam_ref": null,
+          "marks": null,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            19
+          ],
+          "distractors": [
+            7,
+            11,
+            24,
+            15,
+            29
+          ],
+          "hint_steps": [
+            "Differentiate term-by-term: f'(x) = 6x² - 5",
+            "Substitute x = 2: f'(2) = 6(2²) - 5 = 6(4) - 5",
+            "Evaluate 24 - 5 = 19"
+          ]
+        }
+      ]
+    }
+  ]
+}

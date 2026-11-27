@@ -1,0 +1,29 @@
+[package]
+name = "cyber_ui"
+description = "Pure Bevy UI HUD, campaign overlays, hint panels, and resvg/tiny-skia exam diagram pipeline"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+cyber_domain.workspace = true
+cyber_core.workspace = true
+tracing.workspace = true
+resvg.workspace = true
+tiny-skia.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+bevy = { workspace = true, features = [
+    "bevy_ui",
+    "bevy_text",
+    "bevy_render",
+    "bevy_asset",
+    "bevy_state",
+    "default_font",
+    "png",
+] }
+
+[lints]
+workspace = true

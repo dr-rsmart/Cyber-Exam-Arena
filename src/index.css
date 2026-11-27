@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-editorial: 'Fraunces', Georgia, serif;
+    --font-display: 'Chakra Petch', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* PPS-Inspired "Sovereign Cyber-Citadel" Design Tokens */
+    --pps-void: #030c15;
+    --pps-navy-deep: #07182a;
+    --pps-navy: #091e35;
+    --pps-card: #0d2440;
+    --pps-control: #132b4b;
+    --pps-slate: #526171;
+    --pps-ivory: #f2eee6;
+    --pps-ivory-muted: rgba(242, 238, 230, 0.72);
+    --pps-ivory-subtle: rgba(242, 238, 230, 0.48);
+    --pps-gold: #b09555;
+    --pps-gold-bright: #d1b675;
+    --pps-gold-ring: rgba(176, 149, 85, 0.6);
+    --pps-turquoise: #3dc5bd;
+    --pps-cobalt: #6b7cf5;
+    --pps-terracotta: #d95338;
+    --pps-emerald: #34c759;
+    --pps-hairline: rgba(255, 255, 255, 0.11);
+    --pps-hairline-strong: rgba(255, 255, 255, 0.2);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--pps-void);
+    color: var(--pps-ivory);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--pps-gold-bright);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  letter-spacing: -0.025em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 2px 12px rgba(3, 12, 21, 0.94), 0 0 1px rgba(3, 12, 21, 0.98);
+}
+
+/* PPS Sovereign Frosted Architectural Surfaces */
+.pps-glass {
+  background: linear-gradient(165deg, rgba(13, 36, 64, 0.84) 0%, rgba(7, 24, 42, 0.9) 100%);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid var(--pps-hairline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 36px rgba(2, 9, 15, 0.56);
+}
+
+.pps-glass-elevated {
+  background: linear-gradient(165deg, rgba(15, 41, 72, 0.92) 0%, rgba(9, 30, 53, 0.96) 100%);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(176, 149, 85, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(209, 182, 117, 0.16),
+    0 24px 64px rgba(2, 9, 15, 0.72);
+}
+
+.pps-gold-cta {
+  background: linear-gradient(135deg, #c9ae6d 0%, #b09555 52%, #9a7e40 100%);
+  color: #030c15;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.45),
+    0 8px 26px rgba(176, 149, 85, 0.32);
+}
+
+.pps-gold-cta:hover {
+  background: linear-gradient(135deg, #d7be80 0%, #c1a45f 52%, #a88c4b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 235, 0.58),
+    0 10px 30px rgba(176, 149, 85, 0.44);
+}
+
+/* Choreographed GPU Motion */
+@keyframes ppsRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ppsSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ppsSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ppsModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ppsDissonanceShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-3px); }
+}
+
+.pps-reveal {
+  animation: ppsRevealUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pps-stagger > * {
+  animation: ppsRevealUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pps-stagger > *:nth-child(1) { animation-delay: 30ms; }
+.pps-stagger > *:nth-child(2) { animation-delay: 85ms; }
+.pps-stagger > *:nth-child(3) { animation-delay: 140ms; }
+.pps-stagger > *:nth-child(4) { animation-delay: 195ms; }
+.pps-stagger > *:nth-child(5) { animation-delay: 250ms; }
+.pps-stagger > *:nth-child(6) { animation-delay: 305ms; }
+
+.pps-drawer-right {
+  animation: ppsSlideInRight 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pps-drawer-left {
+  animation: ppsSlideInLeft 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pps-modal-enter {
+  animation: ppsModalPop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pps-shake {
+  animation: ppsDissonanceShake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Custom sleek navy/gold scrollbar */
+.pps-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.pps-scroll::-webkit-scrollbar-track {
+  background: rgba(3, 12, 21, 0.35);
+}
+.pps-scroll::-webkit-scrollbar-thumb {
+  background: rgba(176, 149, 85, 0.38);
+  border-radius: 999px;
+}
+.pps-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(176, 149, 85, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

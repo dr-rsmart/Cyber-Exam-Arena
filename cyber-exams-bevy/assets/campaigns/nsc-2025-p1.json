@@ -1,0 +1,1348 @@
+{
+  "schema_version": 1,
+  "id": "nsc-2025-p1",
+  "code": "NSC 2025 · P1",
+  "name": "NSC Nov 2025 · Paper 1",
+  "short_name": "NSC 2025 P1",
+  "subtitle": "DBE Grade 12 Mathematics Paper 1 — All 49 sub-questions (Q1–Q11, 150 marks) with official Marking Guideline steps.",
+  "badge": "DBE PAPER 1 · 150 MARKS",
+  "aliases": [
+    "p1",
+    "nsc-2025-p1"
+  ],
+  "unlock_all_sectors": true,
+  "restore_integrity_between_sectors": true,
+  "sectors": [
+    {
+      "index": 1,
+      "code": "SECTOR 01",
+      "name": "Algebra, Series & Patterns",
+      "subtitle": "Solve quadratic, surd, exponential & simultaneous equations, geometric/sigma series, and quadratic patterns (Q1–Q3).",
+      "focus": "Q1–Q3 · 50 Marks · 15 Tasks",
+      "puzzle_count": 15,
+      "time_limit_sec": null,
+      "accent_hex": "#3DC5BD",
+      "secondary_hex": "#1E5C8A",
+      "is_boss": false,
+      "puzzles": [
+        {
+          "id": "p1-q1-1-1",
+          "category_label": "Algebra · Quadratic Roots",
+          "prompt_label": "Lock both roots (x₁, x₂)",
+          "equation_display": "(x + 5)(x − 2) = 0",
+          "secondary_line": null,
+          "exam_ref": "Q1.1.1",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            -5,
+            2
+          ],
+          "distractors": [
+            5,
+            -2,
+            0,
+            -10
+          ],
+          "hint_steps": [
+            "Apply the zero-product property: x + 5 = 0 or x − 2 = 0.",
+            "Solve the first linear equation: x = −5.",
+            "Solve the second linear equation: x = 2."
+          ]
+        },
+        {
+          "id": "p1-q1-1-2",
+          "category_label": "Algebra · Quadratic Formula",
+          "prompt_label": "Lock both roots (2 d.p.)",
+          "equation_display": "5x² + 2 = −9x",
+          "secondary_line": "Correct to TWO decimal places",
+          "exam_ref": "Q1.1.2",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "−0.26",
+            "−1.54"
+          ],
+          "distractors": [
+            "0.26",
+            "1.54",
+            "−0.52",
+            "−1.28"
+          ],
+          "hint_steps": [
+            "Write in standard form ax² + bx + c = 0: 5x² + 9x + 2 = 0 (a = 5, b = 9, c = 2).",
+            "Substitute into x = [−b ± √(b² − 4ac)] / (2a): x = [−9 ± √(81 − 40)] / 10 = (−9 ± √41) / 10.",
+            "Evaluate to 2 decimal places: x = −0.26 or x = −1.54."
+          ]
+        },
+        {
+          "id": "p1-q1-1-3",
+          "category_label": "Algebra · Quadratic Inequality",
+          "prompt_label": "Solve for x",
+          "equation_display": "8x² > 2x",
+          "secondary_line": null,
+          "exam_ref": "Q1.1.3",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "x < 0 or x > 1/4"
+          ],
+          "distractors": [
+            "0 < x < 1/4",
+            "x ≤ 0 or x ≥ 1/4",
+            "x > 1/4",
+            "x < −1/4 or x > 0",
+            "−1/4 < x < 0"
+          ],
+          "hint_steps": [
+            "Rearrange to standard inequality form: 8x² − 2x > 0.",
+            "Factorise: 2x(4x − 1) > 0, giving critical values x = 0 and x = 1/4.",
+            "Since the parabola opens upwards (a = 8 > 0), 8x² − 2x > 0 outside the roots: x < 0 or x > 1/4."
+          ]
+        },
+        {
+          "id": "p1-q1-1-4",
+          "category_label": "Algebra · Exponential Equation",
+          "prompt_label": "Lock both roots (x₁, x₂)",
+          "equation_display": "2 · 2²ˣ − 9 · 2ˣ + 4 = 0",
+          "secondary_line": null,
+          "exam_ref": "Q1.1.4",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            -1,
+            2
+          ],
+          "distractors": [
+            1,
+            -2,
+            4,
+            0
+          ],
+          "hint_steps": [
+            "Let k = 2ˣ to form a quadratic: 2k² − 9k + 4 = 0.",
+            "Factorise: (2k − 1)(k − 4) = 0, so 2ˣ = 1/2 = 2⁻¹ or 2ˣ = 4 = 2².",
+            "Equate exponents: x = −1 or x = 2."
+          ]
+        },
+        {
+          "id": "p1-q1-1-5",
+          "category_label": "Algebra · Surd Equation",
+          "prompt_label": "Solve for x",
+          "equation_display": "√(1/x − 1/√x) = √2",
+          "secondary_line": "Check for extraneous roots",
+          "exam_ref": "Q1.1.5",
+          "marks": 5,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "1/4"
+          ],
+          "distractors": [
+            "1",
+            "1/2",
+            "4",
+            "−1/4",
+            "2"
+          ],
+          "hint_steps": [
+            "Square both sides (domain x > 0): 1/x − 1/√x = 2 → 1/x − 1/√x − 2 = 0.",
+            "Let k = 1/√x (with k > 0), so 1/x = k² and the equation becomes k² − k − 2 = 0.",
+            "Factorise: (k − 2)(k + 1) = 0 → k = 2 (reject k = −1 since 1/√x > 0).",
+            "Solve 1/√x = 2 → √x = 1/2 → x = 1/4 (note: isolating 1/x − 2 = 1/√x and squaring introduces extraneous x = 1, rejected)."
+          ]
+        },
+        {
+          "id": "p1-q1-2",
+          "category_label": "Algebra · Simultaneous Equations",
+          "prompt_label": "Lock both (x; y) pairs",
+          "equation_display": "x − y = 2  and  5xy = x² + 6",
+          "secondary_line": null,
+          "exam_ref": "Q1.2",
+          "marks": 6,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "(−1/2; −5/2)",
+            "(3; 1)"
+          ],
+          "distractors": [
+            "(1/2; −3/2)",
+            "(−3; −5)",
+            "(3; −1)",
+            "(5/2; 1/2)"
+          ],
+          "hint_steps": [
+            "From the linear equation write x = y + 2 and substitute into 5xy = x² + 6: 5y(y + 2) = (y + 2)² + 6.",
+            "Expand and simplify: 5y² + 10y − y² − 4y − 4 − 6 = 0 → 4y² + 6y − 10 = 0 → 2y² + 3y − 5 = 0.",
+            "Factorise (2y + 5)(y − 1) = 0 → y = −5/2 or y = 1; substitute into x = y + 2 to get (−1/2; −5/2) and (3; 1)."
+          ]
+        },
+        {
+          "id": "p1-q2-1-1",
+          "category_label": "Geometric Series · Proof Step",
+          "prompt_label": "Select the constant-ratio equation",
+          "equation_display": "(t + 10) + (t − 2) + (t + 4) + …",
+          "secondary_line": "Show that t = −2",
+          "exam_ref": "Q2.1.1",
+          "marks": 3,
+          "context_note": "First three terms of a geometric series are (t + 10), (t − 2), and (t + 4).",
+          "diagram_id": null,
+          "answers": [
+            "(t − 2)/(t + 10) = (t + 4)/(t − 2)"
+          ],
+          "distractors": [
+            "(t − 2) − (t + 10) = (t + 4) − (t − 2)",
+            "(t + 10)/(t − 2) = (t − 2)/(t + 4) + 1",
+            "(t − 2)² = (t + 10)(t − 4)",
+            "(t + 10) + (t + 4) = 2(t − 2)",
+            "(t + 4)/(t + 10) = (t − 2)/(t + 4)"
+          ],
+          "hint_steps": [
+            "In a geometric series the common ratio r is constant: T₂ / T₁ = T₃ / T₂.",
+            "Substitute the first three terms: (t − 2) / (t + 10) = (t + 4) / (t − 2).",
+            "Cross-multiply: (t − 2)² = (t + 4)(t + 10) → t² − 4t + 4 = t² + 14t + 40 → −18t = 36 → t = −2."
+          ]
+        },
+        {
+          "id": "p1-q2-1-2",
+          "category_label": "Geometric Series · General Term",
+          "prompt_label": "Find T₂₅ in exponential form",
+          "equation_display": "8 + (−4) + 2 + …",
+          "secondary_line": "Geometric series with t = −2",
+          "exam_ref": "Q2.1.2",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "2⁻²¹"
+          ],
+          "distractors": [
+            "−2⁻²¹",
+            "2⁻²⁴",
+            "2⁻²²",
+            "−2⁻²⁴",
+            "2²¹"
+          ],
+          "hint_steps": [
+            "With t = −2, the series is 8 + (−4) + 2 + …, so a = 8 and r = −4 / 8 = −1/2.",
+            "Substitute n = 25 into Tₙ = a · rⁿ⁻¹: T₂₅ = 8 · (−1/2)²⁴.",
+            "Since (−1)²⁴ = +1 and 8 = 2³, T₂₅ = 2³ · 2⁻²⁴ = 2⁻²¹ = (1/2)²¹."
+          ]
+        },
+        {
+          "id": "p1-q2-1-3",
+          "category_label": "Geometric Series · Sum to Infinity",
+          "prompt_label": "Calculate S∞",
+          "equation_display": "a = 8  ,  r = −1/2",
+          "secondary_line": null,
+          "exam_ref": "Q2.1.3",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "16/3"
+          ],
+          "distractors": [
+            "16",
+            "4",
+            "8/3",
+            "−16/3",
+            "12"
+          ],
+          "hint_steps": [
+            "Since −1 < r = −1/2 < 1, the series converges and S∞ = a / (1 − r).",
+            "Substitute a = 8 and r = −1/2: S∞ = 8 / (1 − (−1/2)) = 8 / (3/2).",
+            "Simplify: S∞ = 16/3 (≈ 5.33)."
+          ]
+        },
+        {
+          "id": "p1-q2-2-1",
+          "category_label": "Sigma Series · Term Difference",
+          "prompt_label": "Calculate T₁₄ − T₆",
+          "equation_display": "∑ (p = k to 117) (4p − 1) = 26 675",
+          "secondary_line": null,
+          "exam_ref": "Q2.2.1",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            32
+          ],
+          "distractors": [
+            28,
+            36,
+            31,
+            24,
+            35
+          ],
+          "hint_steps": [
+            "The general term 4p − 1 defines an arithmetic series with constant difference d = 4.",
+            "Between T₁₄ and T₆ there are 14 − 6 = 8 common differences.",
+            "Therefore T₁₄ − T₆ = 8 × 4 = 32."
+          ]
+        },
+        {
+          "id": "p1-q2-2-2",
+          "category_label": "Sigma Series · Lower Limit",
+          "prompt_label": "Determine the value of k",
+          "equation_display": "∑ (p = k to 117) (4p − 1) = 26 675",
+          "secondary_line": null,
+          "exam_ref": "Q2.2.2",
+          "marks": 5,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            21
+          ],
+          "distractors": [
+            20,
+            19,
+            22,
+            24,
+            18
+          ],
+          "hint_steps": [
+            "Number of terms n = 117 − k + 1 = 118 − k; first term a = 4k − 1; last term l = 4(117) − 1 = 467.",
+            "Use Sₙ = (n/2)(a + l): 26 675 = [(118 − k)/2](4k + 466) = (118 − k)(2k + 233).",
+            "Expand: 2k² − 3k − 819 = 0 → (k − 21)(2k + 39) = 0 → k = 21 (reject k = −39/2)."
+          ]
+        },
+        {
+          "id": "p1-q3-1",
+          "category_label": "Quadratic Pattern · Next Term",
+          "prompt_label": "Write down T₅",
+          "equation_display": "36 ; 71 ; 104 ; 135 ; …",
+          "secondary_line": null,
+          "exam_ref": "Q3.1",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            164
+          ],
+          "distractors": [
+            166,
+            162,
+            168,
+            160,
+            165
+          ],
+          "hint_steps": [
+            "First differences: 71 − 36 = 35, 104 − 71 = 33, 135 − 104 = 31.",
+            "Constant second difference: 33 − 35 = −2 and 31 − 33 = −2.",
+            "Next first difference is 31 − 2 = 29, so T₅ = 135 + 29 = 164."
+          ]
+        },
+        {
+          "id": "p1-q3-2",
+          "category_label": "Quadratic Pattern · General Term",
+          "prompt_label": "Find (a; b; c) in Tₙ = an² + bn + c",
+          "equation_display": "36 ; 71 ; 104 ; 135 ; …",
+          "secondary_line": "Determine the general term Tₙ = an² + bn + c",
+          "exam_ref": "Q3.2",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "a = −1, b = 38, c = −1"
+          ],
+          "distractors": [
+            "a = −2, b = 41, c = −3",
+            "a = −1, b = 36, c = 1",
+            "a = 1, b = 32, c = 3",
+            "a = −1, b = 38, c = 1",
+            "a = −2, b = 38, c = 0"
+          ],
+          "hint_steps": [
+            "Set 2a = second difference: 2a = −2 → a = −1.",
+            "Set 3a + b = T₂ − T₁: 3(−1) + b = 35 → b = 38.",
+            "Set a + b + c = T₁: −1 + 38 + c = 36 → c = −1, confirming Tₙ = −n² + 38n − 1."
+          ]
+        },
+        {
+          "id": "p1-q3-3",
+          "category_label": "Quadratic Pattern · Maximum Term",
+          "prompt_label": "Calculate the maximum term",
+          "equation_display": "Tₙ = −n² + 38n − 1",
+          "secondary_line": null,
+          "exam_ref": "Q3.3",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            360
+          ],
+          "distractors": [
+            19,
+            361,
+            362,
+            359,
+            342
+          ],
+          "hint_steps": [
+            "Find the term position at the axis of symmetry: n = −b / (2a) = −38 / [2(−1)] = 19.",
+            "Substitute n = 19 into Tₙ: T₁₉ = −(19)² + 38(19) − 1.",
+            "Evaluate: −361 + 722 − 1 = 360."
+          ]
+        },
+        {
+          "id": "p1-q3-4",
+          "category_label": "Quadratic Pattern · Symmetry",
+          "prompt_label": "Find n if Tₙ = 104 (n > 3)",
+          "equation_display": "Tₙ = −n² + 38n − 1 = 104",
+          "secondary_line": null,
+          "exam_ref": "Q3.4",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            35
+          ],
+          "distractors": [
+            34,
+            36,
+            38,
+            32,
+            33
+          ],
+          "hint_steps": [
+            "Set −n² + 38n − 1 = 104 → n² − 38n + 105 = 0.",
+            "Factorise: (n − 3)(n − 35) = 0 (or use symmetry around n = 19 since T₃ = 104: (3 + n)/2 = 19).",
+            "Since n > 3, n = 35."
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "code": "SECTOR 02",
+      "name": "Functions, Graphs & Inverses",
+      "subtitle": "Analyze logarithmic/exponential inverses, parabola-hyperbola intersections, tangents, and symmetry shifts (Q4–Q6).",
+      "focus": "Q4–Q6 · 36 Marks · 16 Tasks",
+      "puzzle_count": 16,
+      "time_limit_sec": null,
+      "accent_hex": "#B09555",
+      "secondary_hex": "#D1B675",
+      "is_boss": false,
+      "puzzles": [
+        {
+          "id": "p1-q4-1",
+          "category_label": "Logarithmic Graph · Point Value",
+          "prompt_label": "Determine the value of t",
+          "equation_display": "f(x) = log₁/₃(x)  through  (3; t)",
+          "secondary_line": null,
+          "exam_ref": "Q4.1",
+          "marks": 1,
+          "context_note": "A is the x-intercept of f and (3; t) lies on f. Press [B] for Holo-Blueprint.",
+          "diagram_id": "p1-q4-hyperbola",
+          "answers": [
+            -1
+          ],
+          "distractors": [
+            1,
+            -3,
+            "1/3",
+            0,
+            3
+          ],
+          "hint_steps": [
+            "Substitute (3; t) into f(x) = log₁/₃(x): t = log₁/₃(3).",
+            "Express 3 as a power of 1/3: (1/3)⁻¹ = 3.",
+            "Therefore t = −1."
+          ]
+        },
+        {
+          "id": "p1-q4-2",
+          "category_label": "Logarithmic Graph · Intercept",
+          "prompt_label": "Write down coordinates of A",
+          "equation_display": "f(x) = log₁/₃(x)",
+          "secondary_line": "A is the x-intercept of f",
+          "exam_ref": "Q4.2",
+          "marks": 1,
+          "context_note": null,
+          "diagram_id": "p1-q4-hyperbola",
+          "answers": [
+            "(1; 0)"
+          ],
+          "distractors": [
+            "(0; 1)",
+            "(1/3; 0)",
+            "(3; 0)",
+            "(−1; 0)",
+            "(0; 0)"
+          ],
+          "hint_steps": [
+            "At the x-intercept A, set y = 0: log₁/₃(x) = 0.",
+            "Convert to exponential form: x = (1/3)⁰ = 1.",
+            "Hence the coordinates of A are (1; 0)."
+          ]
+        },
+        {
+          "id": "p1-q4-3",
+          "category_label": "Inverse Function · Equation",
+          "prompt_label": "Find f⁻¹ in the form y = …",
+          "equation_display": "f(x) = log₁/₃(x)",
+          "secondary_line": null,
+          "exam_ref": "Q4.3",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p1-q4-hyperbola",
+          "answers": [
+            "y = (1/3)ˣ"
+          ],
+          "distractors": [
+            "y = 3ˣ",
+            "y = −(1/3)ˣ",
+            "y = log₃(x)",
+            "y = (1/3)x",
+            "y = x¹/³"
+          ],
+          "hint_steps": [
+            "Start with y = log₁/₃(x) and interchange x and y for the inverse: x = log₁/₃(y).",
+            "Rewrite the logarithmic equation in exponential form.",
+            "Therefore f⁻¹ is y = (1/3)ˣ (equivalently y = 3⁻ˣ)."
+          ]
+        },
+        {
+          "id": "p1-q4-4",
+          "category_label": "Inverse Function · Asymptote",
+          "prompt_label": "Equation of asymptote of f⁻¹",
+          "equation_display": "f⁻¹(x) = (1/3)ˣ",
+          "secondary_line": null,
+          "exam_ref": "Q4.4",
+          "marks": 1,
+          "context_note": null,
+          "diagram_id": "p1-q4-hyperbola",
+          "answers": [
+            "y = 0"
+          ],
+          "distractors": [
+            "x = 0",
+            "y = 1",
+            "y = 1/3",
+            "x = 1",
+            "y = −1"
+          ],
+          "hint_steps": [
+            "The vertical asymptote of f(x) = log₁/₃(x) is x = 0.",
+            "Reflecting across y = x swaps x and y.",
+            "Thus the horizontal asymptote of f⁻¹(x) = (1/3)ˣ is y = 0."
+          ]
+        },
+        {
+          "id": "p1-q4-5",
+          "category_label": "Inverse Sketch · Key Points",
+          "prompt_label": "Lock y-intercept & point on f⁻¹",
+          "equation_display": "f⁻¹(x) = (1/3)ˣ",
+          "secondary_line": "Intercept with axis + one other plotted point",
+          "exam_ref": "Q4.5",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p1-q4-hyperbola",
+          "answers": [
+            "(0; 1)",
+            "(−1; 3)"
+          ],
+          "distractors": [
+            "(1; 0)",
+            "(−1; −3)",
+            "(0; 1/3)",
+            "(1; 3)"
+          ],
+          "hint_steps": [
+            "Find the y-intercept by setting x = 0: f⁻¹(0) = (1/3)⁰ = 1 → (0; 1) (no x-intercept since (1/3)ˣ > 0).",
+            "Substitute x = −1 for a second clear grid point: f⁻¹(−1) = (1/3)⁻¹ = 3 → (−1; 3).",
+            "Sketch a decreasing exponential curve through (−1; 3) and (0; 1) approaching asymptote y = 0."
+          ]
+        },
+        {
+          "id": "p1-q4-6",
+          "category_label": "Exponential Shift · Restricted Range",
+          "prompt_label": "Range of h for x > 4",
+          "equation_display": "h(x) = f⁻¹(x − 5) = (1/3)ˣ⁻⁵",
+          "secondary_line": "Domain restriction: x > 4",
+          "exam_ref": "Q4.6",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p1-q4-hyperbola",
+          "answers": [
+            "0 < y < 3"
+          ],
+          "distractors": [
+            "y > 0",
+            "y < 3",
+            "0 ≤ y ≤ 3",
+            "y > 3",
+            "1/3 < y < 3"
+          ],
+          "hint_steps": [
+            "Evaluate h at the boundary x = 4: h(4) = (1/3)⁴⁻⁵ = (1/3)⁻¹ = 3.",
+            "Because base 1/3 ∈ (0; 1), h(x) decreases strictly as x increases above 4.",
+            "As x → ∞, h(x) → 0⁺, so for x > 4 the range is 0 < y < 3."
+          ]
+        },
+        {
+          "id": "p1-q5-1",
+          "category_label": "Hyperbola · Domain",
+          "prompt_label": "Write down the domain of g",
+          "equation_display": "g(x) = −4/(x − 3) + 8",
+          "secondary_line": null,
+          "exam_ref": "Q5.1",
+          "marks": 1,
+          "context_note": "Turning point of parabola f is P(3; 8) on asymptotes of g; D(5; 6) = f ∩ g.",
+          "diagram_id": "p1-q5-parabola-exp",
+          "answers": [
+            "x ∈ ℝ, x ≠ 3"
+          ],
+          "distractors": [
+            "x ∈ ℝ, x ≠ 8",
+            "x ∈ ℝ, x ≠ −3",
+            "x > 3",
+            "y ∈ ℝ, y ≠ 8",
+            "x ∈ ℝ, x ≠ 4"
+          ],
+          "hint_steps": [
+            "Division by zero is undefined for the fraction −4 / (x − 3).",
+            "Exclude x − 3 = 0 → x = 3.",
+            "Domain of g: x ∈ ℝ, x ≠ 3."
+          ]
+        },
+        {
+          "id": "p1-q5-2",
+          "category_label": "Parabola · Range",
+          "prompt_label": "Write down the range of f",
+          "equation_display": "Turning point P(3; 8) , opens down",
+          "secondary_line": null,
+          "exam_ref": "Q5.2",
+          "marks": 1,
+          "context_note": null,
+          "diagram_id": "p1-q5-parabola-exp",
+          "answers": [
+            "y ≤ 8"
+          ],
+          "distractors": [
+            "y < 8",
+            "y ≥ 8",
+            "y ≤ 3",
+            "y ∈ ℝ, y ≠ 8",
+            "0 ≤ y ≤ 8"
+          ],
+          "hint_steps": [
+            "The asymptotes of g(x) = −4/(x − 3) + 8 intersect at P(3; 8), which is the turning point of f.",
+            "Since f has a maximum turning point at P(3; 8), all y-values on f are at most 8.",
+            "Range of f: y ≤ 8 (or y ∈ (−∞; 8])."
+          ]
+        },
+        {
+          "id": "p1-q5-3-1",
+          "category_label": "Graph Inequality · f(x) ≥ g(x)",
+          "prompt_label": "Values of x where f(x) ≥ g(x)",
+          "equation_display": "f(x) ≥ g(x)  with  D(5; 6)",
+          "secondary_line": null,
+          "exam_ref": "Q5.3.1",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p1-q5-parabola-exp",
+          "answers": [
+            "3 < x ≤ 5"
+          ],
+          "distractors": [
+            "3 ≤ x ≤ 5",
+            "x < 3 or x ≥ 5",
+            "x ≥ 5",
+            "−1 ≤ x ≤ 5",
+            "3 < x < 5"
+          ],
+          "hint_steps": [
+            "For x < 3, the upper-left branch of g satisfies g(x) > 8 ≥ f(x), so f(x) < g(x).",
+            "At x = 3, g(x) is undefined (vertical asymptote), so x = 3 must be excluded.",
+            "For x > 3, f lies above or meets g from x = 3 up to intersection D(5; 6): 3 < x ≤ 5."
+          ]
+        },
+        {
+          "id": "p1-q5-3-2",
+          "category_label": "Graph Inequality · Symmetry",
+          "prompt_label": "Values of x where f(x) < 6",
+          "equation_display": "f(x) < 6  given  P(3; 8) & D(5; 6)",
+          "secondary_line": null,
+          "exam_ref": "Q5.3.2",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p1-q5-parabola-exp",
+          "answers": [
+            "x < 1 or x > 5"
+          ],
+          "distractors": [
+            "1 < x < 5",
+            "x < −1 or x > 5",
+            "x > 5",
+            "x ≤ 1 or x ≥ 5",
+            "x < 2 or x > 5"
+          ],
+          "hint_steps": [
+            "Axis of symmetry of f is x = 3, and D(5; 6) is 2 units to the right of x = 3.",
+            "By symmetry, 2 units to the left of x = 3 gives (1; 6), where f(1) = 6.",
+            "Since f opens downwards, f(x) < 6 outside (1; 5): x < 1 or x > 5."
+          ]
+        },
+        {
+          "id": "p1-q5-4",
+          "category_label": "Parabola · Defining Equation",
+          "prompt_label": "Find value of a in f(x) = ax² + bx + c",
+          "equation_display": "y = a(x − 3)² + 8  through  D(5; 6)",
+          "secondary_line": "Determine a to establish f(x) = ax² + bx + c",
+          "exam_ref": "Q5.4",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p1-q5-parabola-exp",
+          "answers": [
+            "−1/2"
+          ],
+          "distractors": [
+            "1/2",
+            "−2",
+            "−1/4",
+            "−1",
+            "−3/2"
+          ],
+          "hint_steps": [
+            "Write f in turning-point form using P(3; 8): y = a(x − 3)² + 8.",
+            "Substitute D(5; 6): 6 = a(5 − 3)² + 8 → −2 = 4a → a = −1/2.",
+            "Expand: y = −½(x² − 6x + 9) + 8 = −½x² + 3x + 7/2."
+          ]
+        },
+        {
+          "id": "p1-q5-5",
+          "category_label": "Intercepts · Segment Length",
+          "prompt_label": "Calculate the length of MT",
+          "equation_display": "f(x) = −½x² + 3x + 7/2 , g(x) = −4/(x−3) + 8",
+          "secondary_line": "M and T are x-intercepts of f and g",
+          "exam_ref": "Q5.5",
+          "marks": 6,
+          "context_note": null,
+          "diagram_id": "p1-q5-parabola-exp",
+          "answers": [
+            "4.5"
+          ],
+          "distractors": [
+            "3.5",
+            "2.5",
+            "5.5",
+            "8",
+            "4"
+          ],
+          "hint_steps": [
+            "For M (negative x-intercept of f): −½x² + 3x + 7/2 = 0 → x² − 6x − 7 = 0 → (x − 7)(x + 1) = 0 → M(−1; 0).",
+            "For T (x-intercept of g): 0 = −4/(x − 3) + 8 → x − 3 = 1/2 → x = 7/2 = 3.5 → T(3.5; 0).",
+            "Calculate distance MT = 3.5 − (−1) = 4.5 units (9/2)."
+          ]
+        },
+        {
+          "id": "p1-q5-6",
+          "category_label": "Parabola · Tangent Line",
+          "prompt_label": "Tangent to f at D(5; 6)",
+          "equation_display": "f(x) = −½x² + 3x + 7/2  at  D(5; 6)",
+          "secondary_line": null,
+          "exam_ref": "Q5.6",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p1-q5-parabola-exp",
+          "answers": [
+            "y = −2x + 16"
+          ],
+          "distractors": [
+            "y = −2x − 4",
+            "y = 2x − 4",
+            "y = −5x + 31",
+            "y = −2x + 6",
+            "y = −x + 11"
+          ],
+          "hint_steps": [
+            "Differentiate f(x) = −½x² + 3x + 7/2 to get f'(x) = −x + 3.",
+            "Gradient at D(5; 6): m = f'(5) = −5 + 3 = −2.",
+            "Substitute D(5; 6) into y = −2x + c: 6 = −2(5) + c → c = 16 → y = −2x + 16."
+          ]
+        },
+        {
+          "id": "p1-q6-1",
+          "category_label": "Asymptote & Line · Intercept",
+          "prompt_label": "x-intercept of g in terms of p",
+          "equation_display": "f(x) = a/(x + p) + q  ,  g(x) = x + c",
+          "secondary_line": null,
+          "exam_ref": "Q6.1",
+          "marks": 1,
+          "context_note": "Vertical asymptote of f passes through x-intercept of g; horizontal asymptote is 1 unit above y-intercept of g.",
+          "diagram_id": "p1-q6-functions",
+          "answers": [
+            "(−p; 0)"
+          ],
+          "distractors": [
+            "(p; 0)",
+            "(0; −p)",
+            "(−c; p)",
+            "(0; p)",
+            "(p; −p)"
+          ],
+          "hint_steps": [
+            "The vertical asymptote of f(x) = a / (x + p) + q is x = −p.",
+            "It passes through the x-intercept of g (where y = 0).",
+            "Therefore the x-intercept of g in terms of p is (−p; 0)."
+          ]
+        },
+        {
+          "id": "p1-q6-2",
+          "category_label": "Hyperbola · Parameter Solve",
+          "prompt_label": "Determine the equation of f",
+          "equation_display": "f passes through (0; c) and (3; 3 + c)",
+          "secondary_line": null,
+          "exam_ref": "Q6.2",
+          "marks": 5,
+          "context_note": null,
+          "diagram_id": "p1-q6-functions",
+          "answers": [
+            "f(x) = 2/(x − 2) − 1"
+          ],
+          "distractors": [
+            "f(x) = −2/(x − 2) − 1",
+            "f(x) = 2/(x + 2) − 1",
+            "f(x) = 2/(x − 2) + 1",
+            "f(x) = 3/(x − 3) − 2",
+            "f(x) = −2/(x + 2) + 1"
+          ],
+          "hint_steps": [
+            "x-intercept of g(x) = x + c is (−c; 0), so p = c; horizontal asymptote is q = c + 1 → f(x) = a/(x + c) + c + 1.",
+            "Substitute (0; c): c = a/c + c + 1 → a/c = −1 → a = −c.",
+            "Substitute (3; 3 + c): 3 + c = −c/(3 + c) + c + 1 → 2 = −c/(3 + c) → 3c = −6 → c = −2, giving f(x) = 2/(x − 2) − 1."
+          ]
+        },
+        {
+          "id": "p1-q6-3",
+          "category_label": "Hyperbola · Symmetry Shift",
+          "prompt_label": "Transform g to +gradient symmetry axis",
+          "equation_display": "g(x) = x − 2  →  axis of f(x) = 2/(x − 2) − 1",
+          "secondary_line": null,
+          "exam_ref": "Q6.3",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p1-q6-functions",
+          "answers": [
+            "1 unit down (or 1 unit right)"
+          ],
+          "distractors": [
+            "1 unit up (or 1 unit left)",
+            "2 units down",
+            "2 units right",
+            "3 units down",
+            "Reflect in x-axis"
+          ],
+          "hint_steps": [
+            "Asymptotes of f(x) = 2/(x − 2) − 1 meet at (2; −1).",
+            "The axis of symmetry with gradient +1 is y − (−1) = (x − 2) → y = x − 3.",
+            "To map g(x) = x − 2 onto y = x − 3, translate g by 1 unit down (or 1 unit to the right)."
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "code": "SECTOR 03",
+      "name": "Finance & Differential Calculus",
+      "subtitle": "Compute compound annuities, deferred loan settlements, first-principles limits, and power-rule derivatives (Q7–Q8).",
+      "focus": "Q7–Q8 · 25 Marks · 7 Tasks",
+      "puzzle_count": 7,
+      "time_limit_sec": 120,
+      "accent_hex": "#6B7CF5",
+      "secondary_hex": "#3DC5BD",
+      "is_boss": false,
+      "puzzles": [
+        {
+          "id": "p1-q7-1",
+          "category_label": "Finance · Compound Growth",
+          "prompt_label": "Value after 5 years",
+          "equation_display": "P = R40 000  ,  7.8% p.a. compounded annually",
+          "secondary_line": null,
+          "exam_ref": "Q7.1",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "R58 230.94"
+          ],
+          "distractors": [
+            "R55 600.00",
+            "R58 950.42",
+            "R54 028.91",
+            "R62 772.95",
+            "R57 180.20"
+          ],
+          "hint_steps": [
+            "Use the compound growth formula A = P(1 + i)ⁿ with P = 40 000, i = 0.078, n = 5.",
+            "Substitute: A = 40 000(1 + 0.078)⁵.",
+            "Evaluate: A = R58 230.94."
+          ]
+        },
+        {
+          "id": "p1-q7-2",
+          "category_label": "Finance · Future Value Annuity",
+          "prompt_label": "Value on 31 December 2029",
+          "equation_display": "R2 300/quarter (1 Jan 2024 – 1 Oct 2029)",
+          "secondary_line": "5.8% p.a. compounded quarterly",
+          "exam_ref": "Q7.2",
+          "marks": 4,
+          "context_note": "Deposits made at the beginning of each quarter from 1 Jan 2024 to 1 Oct 2029; matures 31 Dec 2029.",
+          "diagram_id": null,
+          "answers": [
+            "R66 411.60"
+          ],
+          "distractors": [
+            "R65 462.39",
+            "R68 711.60",
+            "R55 200.00",
+            "R63 215.84",
+            "R69 709.42"
+          ],
+          "hint_steps": [
+            "Quarterly rate i = 0.058 / 4 = 0.0145; from 1 Jan 2024 to 1 Oct 2029 there are n = 24 quarterly deposits.",
+            "Because the last deposit on 1 Oct 2029 earns 1 extra quarter of interest until 31 Dec 2029: F = [2 300((1.0145)²⁴ − 1) / 0.0145] × 1.0145.",
+            "Evaluate: F = R65 462.395… × 1.0145 = R66 411.60."
+          ]
+        },
+        {
+          "id": "p1-q7-3-1",
+          "category_label": "Finance · Deferred Loan Duration",
+          "prompt_label": "Total months since loan granted",
+          "equation_display": "R900 000 at 6.8% p.a. monthly · R10 000/pm",
+          "secondary_line": "First payment made 4 months after loan granted",
+          "exam_ref": "Q7.3.1",
+          "marks": 5,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "133 months"
+          ],
+          "distractors": [
+            "130 months",
+            "129 months",
+            "132 months",
+            "134 months",
+            "127 months"
+          ],
+          "hint_steps": [
+            "Grow loan for 3 deferred months (to T₃): P₃ = 900 000(1 + 0.068/12)³ = R915 386.8648…",
+            "Solve 915 386.8648… = 10 000[1 − (1 + 0.068/12)⁻ⁿ] / (0.068/12) → (1 + 0.068/12)⁻ⁿ = 0.48128…",
+            "Logs give n = 129.42 payments (130 payments); add the 3 initial months: 3 + 130 = 133 months."
+          ]
+        },
+        {
+          "id": "p1-q7-3-2",
+          "category_label": "Finance · Final Loan Payment",
+          "prompt_label": "Calculate John's final payment",
+          "equation_display": "Balance after 129 instalments + 1 month interest",
+          "secondary_line": "Loan R900 000 · 6.8% p.a. monthly · R10 000/pm",
+          "exam_ref": "Q7.3.2",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "R4 197.21"
+          ],
+          "distractors": [
+            "R4 173.56",
+            "R4 190.33",
+            "R5 802.79",
+            "R4 220.86",
+            "R3 985.40"
+          ],
+          "hint_steps": [
+            "Balance after 129 payments (at month 132): B = 915 386.8648…(1 + 0.068/12)¹²⁹ − 10 000[(1 + 0.068/12)¹²⁹ − 1]/(0.068/12).",
+            "This gives B = R4 173.559… at month 132.",
+            "Add 1 month of interest to month 133: 4 173.559… × (1 + 0.068/12) = R4 197.21."
+          ]
+        },
+        {
+          "id": "p1-q8-1",
+          "category_label": "Calculus · First Principles",
+          "prompt_label": "Find f'(x) from first principles",
+          "equation_display": "f(x) = −2x + 3",
+          "secondary_line": "f'(x) = lim (h→0) [f(x + h) − f(x)] / h",
+          "exam_ref": "Q8.1",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            -2
+          ],
+          "distractors": [
+            2,
+            3,
+            "−2x",
+            -3,
+            0
+          ],
+          "hint_steps": [
+            "Compute f(x + h) = −2(x + h) + 3 = −2x − 2h + 3.",
+            "Form difference quotient: [f(x + h) − f(x)] / h = [(−2x − 2h + 3) − (−2x + 3)] / h = −2h / h.",
+            "Cancel h and take lim (h→0) (−2) = −2, so f'(x) = −2."
+          ]
+        },
+        {
+          "id": "p1-q8-2-1",
+          "category_label": "Calculus · Power Rule",
+          "prompt_label": "Determine g'(x)",
+          "equation_display": "g(x) = −3x⁴ + 2x",
+          "secondary_line": null,
+          "exam_ref": "Q8.2.1",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "−12x³ + 2"
+          ],
+          "distractors": [
+            "−12x⁴ + 2",
+            "12x³ + 2",
+            "−12x³ + 2x",
+            "−3x³ + 2",
+            "−7x³ + 2"
+          ],
+          "hint_steps": [
+            "Apply d/dx(xⁿ) = n·xⁿ⁻¹ to each term of g(x) = −3x⁴ + 2x.",
+            "d/dx(−3x⁴) = −12x³ and d/dx(2x) = 2.",
+            "Therefore g'(x) = −12x³ + 2."
+          ]
+        },
+        {
+          "id": "p1-q8-2-2",
+          "category_label": "Calculus · Quotient Rewrite",
+          "prompt_label": "Determine dy/dx",
+          "equation_display": "y = (2x⁴ + 1) / x²",
+          "secondary_line": null,
+          "exam_ref": "Q8.2.2",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "4x − 2x⁻³"
+          ],
+          "distractors": [
+            "4x + 2x⁻³",
+            "4x − x⁻³",
+            "8x³ / (2x)",
+            "4x − 2x⁻¹",
+            "2x − 2x⁻³"
+          ],
+          "hint_steps": [
+            "Split the fraction into power terms before differentiating: y = 2x⁴/x² + 1/x² = 2x² + x⁻².",
+            "Differentiate term-by-term: d/dx(2x²) = 4x and d/dx(x⁻²) = −2x⁻³.",
+            "Combine: dy/dx = 4x − 2x⁻³ (or 4x − 2/x³)."
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "code": "SECTOR 04",
+      "name": "Boss Core: Cubic, Optimisation & Prob",
+      "subtitle": "Master cubic concavity & tangents, cylinder optimisation, contingency independence, and race permutations (Q9–Q11).",
+      "focus": "Q9–Q11 · 39 Marks · 11 Tasks",
+      "puzzle_count": 11,
+      "time_limit_sec": 150,
+      "accent_hex": "#D95338",
+      "secondary_hex": "#B09555",
+      "is_boss": true,
+      "puzzles": [
+        {
+          "id": "p1-q9-1",
+          "category_label": "Cubic Graph · Turning Point",
+          "prompt_label": "Calculate coordinates of E",
+          "equation_display": "f(x) = x³ − 8x² + 5x + 14",
+          "secondary_line": null,
+          "exam_ref": "Q9.1",
+          "marks": 4,
+          "context_note": "A, B(2; 0), C are x-intercepts; D and E are turning points of f.",
+          "diagram_id": "p1-q9-cubic",
+          "answers": [
+            "(5; −36)"
+          ],
+          "distractors": [
+            "(1/3; 400/27)",
+            "(5; 36)",
+            "(−5; −36)",
+            "(4; −30)",
+            "(5; −26)"
+          ],
+          "hint_steps": [
+            "Differentiate and set to zero: f'(x) = 3x² − 16x + 5 = 0 → (3x − 1)(x − 5) = 0.",
+            "Turning points are at x = 1/3 (local max D) and x = 5 (local min E).",
+            "Substitute x = 5: f(5) = 125 − 200 + 25 + 14 = −36 → E(5; −36)."
+          ]
+        },
+        {
+          "id": "p1-q9-2",
+          "category_label": "Cubic Graph · Concavity",
+          "prompt_label": "Values of x where f is concave down",
+          "equation_display": "f(x) = x³ − 8x² + 5x + 14",
+          "secondary_line": null,
+          "exam_ref": "Q9.2",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p1-q9-cubic",
+          "answers": [
+            "x < 8/3"
+          ],
+          "distractors": [
+            "x > 8/3",
+            "x < 5",
+            "1/3 < x < 5",
+            "x < −8/3",
+            "x < 3"
+          ],
+          "hint_steps": [
+            "Find the second derivative: f'(x) = 3x² − 16x + 5 → f''(x) = 6x − 16.",
+            "Concave down requires f''(x) < 0: 6x − 16 < 0.",
+            "Solve: 6x < 16 → x < 8/3."
+          ]
+        },
+        {
+          "id": "p1-q9-3",
+          "category_label": "Cubic Graph · Sign Product",
+          "prompt_label": "Solve f(x) · f''(x) < 0",
+          "equation_display": "f(x) · f''(x) < 0  given  B(2; 0)",
+          "secondary_line": null,
+          "exam_ref": "Q9.3",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": "p1-q9-cubic",
+          "answers": [
+            "(−1; 2) ∪ (8/3; 7)"
+          ],
+          "distractors": [
+            "(−∞; −1) ∪ (2; 8/3)",
+            "(−1; 8/3) ∪ (5; 7)",
+            "(2; 7)",
+            "(−1; 2) ∪ (5; 7)",
+            "(−1; 1/3) ∪ (8/3; 5)"
+          ],
+          "hint_steps": [
+            "Factorise f(x) using B(2; 0): f(x) = (x − 2)(x² − 6x − 7) = (x + 1)(x − 2)(x − 7), so roots are −1, 2, 7.",
+            "Inflection is at x = 8/3: f''(x) < 0 for x < 8/3 and f''(x) > 0 for x > 8/3.",
+            "f(x) and f''(x) have opposite signs on (−1; 2) [f > 0, f'' < 0] and (8/3; 7) [f < 0, f'' > 0]."
+          ]
+        },
+        {
+          "id": "p1-q9-4",
+          "category_label": "Cubic Tangents · Three Roots",
+          "prompt_label": "Values of t for 3 intersections",
+          "equation_display": "y = −11x + t  meets  f(x) = x³ − 8x² + 5x + 14",
+          "secondary_line": null,
+          "exam_ref": "Q9.4",
+          "marks": 6,
+          "context_note": null,
+          "diagram_id": "p1-q9-cubic",
+          "answers": [
+            "14 < t < 634/27"
+          ],
+          "distractors": [
+            "−30 < t < 238/27",
+            "t < 14 or t > 634/27",
+            "0 < t < 14",
+            "14 ≤ t ≤ 634/27",
+            "−36 < t < 400/27"
+          ],
+          "hint_steps": [
+            "Find where y = −11x + t is tangent to f by setting f'(x) = −11: 3x² − 16x + 5 = −11 → (x − 4)(3x − 4) = 0.",
+            "At x = 4: f(4) = −30 → −11(4) + t = −30 → t = 14.",
+            "At x = 4/3: f(4/3) = 238/27 → −11(4/3) + t = 238/27 → t = 634/27 (≈ 23.48); thus 14 < t < 634/27."
+          ]
+        },
+        {
+          "id": "p1-q10-1",
+          "category_label": "Optimisation · Cylinder Formula",
+          "prompt_label": "Select base radius r and height h",
+          "equation_display": "Perimeter 2x + 2h = 50  ,  Circumference = x",
+          "secondary_line": "Show V = 25x²/(4π) − x³/(4π)",
+          "exam_ref": "Q10.1",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p1-q10-optimization",
+          "answers": [
+            "r = x/(2π) , h = 25 − x"
+          ],
+          "distractors": [
+            "r = x/π , h = 25 − x",
+            "r = x/(2π) , h = 50 − x",
+            "r = 2πx , h = 25 − x",
+            "r = x/(4π) , h = 25 − 2x",
+            "r = x/2 , h = 25 − x"
+          ],
+          "hint_steps": [
+            "From rectangle perimeter 2x + 2h = 50, solve for height: h = 25 − x.",
+            "From base circumference 2πr = x, solve for radius: r = x / (2π).",
+            "Substitute into V = πr²h: V = π[x/(2π)]²(25 − x) = 25x²/(4π) − x³/(4π)."
+          ]
+        },
+        {
+          "id": "p1-q10-2",
+          "category_label": "Optimisation · Maximum Volume",
+          "prompt_label": "Find x for maximum cylinder volume",
+          "equation_display": "V(x) = 25x²/(4π) − x³/(4π)",
+          "secondary_line": null,
+          "exam_ref": "Q10.2",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p1-q10-optimization",
+          "answers": [
+            "50/3 cm"
+          ],
+          "distractors": [
+            "25/3 cm",
+            "25/2 cm",
+            "25 cm",
+            "15 cm",
+            "50/π cm"
+          ],
+          "hint_steps": [
+            "Differentiate V with respect to x: V'(x) = (50x − 3x²) / (4π).",
+            "Set V'(x) = 0 for a stationary point: x(50 − 3x) = 0.",
+            "Since x > 0, x = 50/3 cm (≈ 16.67 cm)."
+          ]
+        },
+        {
+          "id": "p1-q11-1-1",
+          "category_label": "Probability · Independence",
+          "prompt_label": "Select the independence equation for e",
+          "equation_display": "P(Male ∩ Juice) = P(Male) × P(Juice)",
+          "secondary_line": "Show that e = 84 (Total N = 210)",
+          "exam_ref": "Q11.1.1",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p1-q11-venn",
+          "answers": [
+            "36/210 = (90/210) × (e/210)"
+          ],
+          "distractors": [
+            "36/90 = 54/210 × e",
+            "36/210 = 90/210 + e/210",
+            "54/210 = (90/210) × (e/210)",
+            "36/e = 90/120",
+            "e = 210 − 90 − 36"
+          ],
+          "hint_steps": [
+            "For independent events M (Male) and J (Juice): P(M and J) = P(M) × P(J).",
+            "From the table: P(M and J) = 36/210, P(M) = 90/210, and P(J) = e/210.",
+            "Solve 36/210 = (90/210)(e/210) → e = (36 × 210) / 90 = 84."
+          ]
+        },
+        {
+          "id": "p1-q11-1-2",
+          "category_label": "Probability · Contingency Table",
+          "prompt_label": "P(Female and Energy Drink)",
+          "equation_display": "N = 210 , Males = 90 , Total Juice e = 84",
+          "secondary_line": null,
+          "exam_ref": "Q11.1.2",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p1-q11-venn",
+          "answers": [
+            "12/35"
+          ],
+          "distractors": [
+            "8/35",
+            "9/35",
+            "4/7",
+            "3/5",
+            "6/35"
+          ],
+          "hint_steps": [
+            "With e = 84, total preferring energy drinks is d = 210 − 84 = 126.",
+            "Females preferring energy drinks: b = 126 − 54 = 72.",
+            "Therefore P(Female and Energy Drink) = 72 / 210 = 12/35 (≈ 0.34)."
+          ]
+        },
+        {
+          "id": "p1-q11-2",
+          "category_label": "Probability · Total Probability",
+          "prompt_label": "Number of coffee cups in stock",
+          "equation_display": "120 drinks · P(Rain) = 0.75 · P(Coffee) = 7/12",
+          "secondary_line": null,
+          "exam_ref": "Q11.2",
+          "marks": 4,
+          "context_note": "On a rainy day a customer is 3× as likely to buy coffee as on a sunny day.",
+          "diagram_id": null,
+          "answers": [
+            28
+          ],
+          "distractors": [
+            35,
+            42,
+            70,
+            24,
+            30
+          ],
+          "hint_steps": [
+            "Let x be the coffee cups out of 120: P(Coffee | Sunny) = x/120 and P(Coffee | Rain) = 3x/120.",
+            "Apply total probability with P(Rain) = 3/4 and P(Sunny) = 1/4: (3/4)(3x/120) + (1/4)(x/120) = 7/12.",
+            "Simplify: 10x / 480 = 7/12 → x / 48 = 7/12 → x = 28 cups of coffee."
+          ]
+        },
+        {
+          "id": "p1-q11-3-1",
+          "category_label": "Counting · Adjacent Runners",
+          "prompt_label": "Ways Andrew finishes right before Busi",
+          "equation_display": "8 runners in race · (Andrew, Busi) together",
+          "secondary_line": null,
+          "exam_ref": "Q11.3.1",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            5040
+          ],
+          "distractors": [
+            10080,
+            40320,
+            720,
+            2520,
+            20160
+          ],
+          "hint_steps": [
+            "Group (Andrew, Busi) as one fixed ordered block (1 internal arrangement since Andrew is immediately before Busi).",
+            "Arrange this block together with the other 6 runners: 7 objects in total.",
+            "Number of arrangements = 7! = 5 040."
+          ]
+        },
+        {
+          "id": "p1-q11-3-2",
+          "category_label": "Counting · Separated Runners",
+          "prompt_label": "P(A before B with ≥ 2 between)",
+          "equation_display": "8 runners · ≥ 2 runners between A and B",
+          "secondary_line": null,
+          "exam_ref": "Q11.3.2",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "15/56"
+          ],
+          "distractors": [
+            "15/28",
+            "5/14",
+            "3/8",
+            "11/56",
+            "1/2"
+          ],
+          "hint_steps": [
+            "Total race orders for 8 runners: n(S) = 8! = 40 320.",
+            "Valid (A, B) position pairs with B − A ≥ 3: 5 + 4 + 3 + 2 + 1 = 15 pairs; arrange remaining 6 runners in 6! ways → n(E) = 15 × 6!.",
+            "Probability = (15 × 6!) / 8! = 15 / (8 × 7) = 15/56 (≈ 0.27)."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "p1-q4-hyperbola": {
+    "id": "p1-q4-hyperbola",
+    "title": "Logarithmic Graph f(x) = log₁/₃(x)",
+    "badge": "NSC P1 · Q4",
+    "caption": "A is the x-intercept of f; point (3; t) lies on f in Quadrant IV.",
+    "path": "diagrams/p1-q4-hyperbola.svg"
+  },
+  "p1-q5-parabola-exp": {
+    "id": "p1-q5-parabola-exp",
+    "title": "Parabola f & Hyperbola g(x) = −4/(x − 3) + 8",
+    "badge": "NSC P1 · Q5",
+    "caption": "Asymptotes of g intersect at turning point P of f; graphs meet at D(5; 6).",
+    "path": "diagrams/p1-q5-parabola-exp.svg"
+  },
+  "p1-q6-functions": {
+    "id": "p1-q6-functions",
+    "title": "Hyperbola f(x) = a/(x + p) + q & Line g(x) = x + c",
+    "badge": "NSC P1 · Q6",
+    "caption": "Vertical asymptote passes through x-intercept of g; f & g meet on negative y-axis and in QI.",
+    "path": "diagrams/p1-q6-functions.svg"
+  },
+  "p1-q9-cubic": {
+    "id": "p1-q9-cubic",
+    "title": "Cubic Graph f(x) = x³ − 8x² + 5x + 14",
+    "badge": "NSC P1 · Q9",
+    "caption": "x-intercepts A, B(2; 0), C and turning points D (local max) and E (local min).",
+    "path": "diagrams/p1-q9-cubic.svg"
+  },
+  "p1-q10-optimization": {
+    "id": "p1-q10-optimization",
+    "title": "Rectangular Metal Sheet → Open Cylinder",
+    "badge": "NSC P1 · Q10",
+    "caption": "Perimeter of sheet is 50 cm; side x rolls into the circular circumference of the open cylinder.",
+    "path": "diagrams/p1-q10-optimization.svg"
+  },
+  "p1-q11-venn": {
+    "id": "p1-q11-venn",
+    "title": "Contingency Table · Drink Preference (N = 210)",
+    "badge": "NSC P1 · Q11.1",
+    "caption": "Preference (Juice vs Energy Drinks) is independent of gender.",
+    "path": "diagrams/p1-q11-venn.svg"
+  },
+  "p2-q1-stats": {
+    "id": "p2-q1-stats",
+    "title": "Used Cars Data · Age x vs Selling Price y",
+    "badge": "NSC P2 · Q1",
+    "caption": "11 cars of the same model: Age x (years) and Selling Price y (Rands).",
+    "path": "diagrams/p2-q1-stats.svg"
+  },
+  "p2-q2-regression": {
+    "id": "p2-q2-regression",
+    "title": "Clinic Waiting Time · Cumulative Frequency",
+    "badge": "NSC P2 · Q2.1",
+    "caption": "Waiting time t (in minutes) recorded at a local clinic.",
+    "path": "diagrams/p2-q2-regression.svg"
+  },
+  "p2-q3-analytical-triangle": {
+    "id": "p2-q3-analytical-triangle",
+    "title": "Parallelogram PQRS with Altitude PT ⊥ QR",
+    "badge": "NSC P2 · Q3",
+    "caption": "P(−1; 8), Q(−4; −6), R(12; 2); T lies on QR such that PT ⊥ QR.",
+    "path": "diagrams/p2-q3-analytical-triangle.svg"
+  },
+  "p2-q4-analytical-circle": {
+    "id": "p2-q4-analytical-circle",
+    "title": "Circle Centre M(p; q) & Tangents AC, BC",
+    "badge": "NSC P2 · Q4",
+    "caption": "Vertical line MDEC ∥ y-axis; E(−6; −1) on circle; AD = q − 1; AC & BC are tangents.",
+    "path": "diagrams/p2-q4-analytical-circle.svg"
+  },
+  "p2-q5-cartesian-trig": {
+    "id": "p2-q5-cartesian-trig",
+    "title": "Reference Right Triangle · tan 50° = k",
+    "badge": "NSC P2 · Q5.1",
+    "caption": "Without a calculator: express trigonometric ratios in terms of k.",
+    "path": "diagrams/p2-q5-cartesian-trig.svg"
+  },
+  "p2-q6-trig-graphs": {
+    "id": "p2-q6-trig-graphs",
+    "title": "Trigonometric Graph f(x) = cos 2x on [−135°; 135°]",
+    "badge": "NSC P2 · Q7",
+    "caption": "f(x) = cos 2x is drawn; g(x) = tan 2x − 1 is defined on the same interval [−135°; 135°].",
+    "path": "diagrams/p2-q6-trig-graphs.svg"
+  },
+  "p2-q7-3d-trig": {
+    "id": "p2-q7-3d-trig",
+    "title": "3D Open Laptop · Screen ABCD & Keyboard KBCL",
+    "badge": "NSC P2 · Q8",
+    "caption": "Screen Area = 648 cm², BC = 2AB, BK = AB, K̂BC = 104°, B̂KC = 52.6°.",
+    "path": "diagrams/p2-q7-3d-trig.svg"
+  },
+  "p2-q8-circle-thm": {
+    "id": "p2-q8-circle-thm",
+    "title": "Circle Centre O · Prove TÔP = 2T̂KP",
+    "badge": "NSC P2 · Q9.1",
+    "caption": "O is the centre of the circle passing through T, K, and P.",
+    "path": "diagrams/p2-q8-circle-thm.svg"
+  },
+  "p2-q8-circle-thm-2": {
+    "id": "p2-q8-circle-thm-2",
+    "title": "Diameter PF, Tangent FM & Secant OLM",
+    "badge": "NSC P2 · Q9.2",
+    "caption": "O is the centre, PF is a diameter, FM is a tangent at F, OLM is straight, and P̂ = 32°.",
+    "path": "diagrams/p2-q8-circle-thm-2.svg"
+  },
+  "p2-q9-proportion": {
+    "id": "p2-q9-proportion",
+    "title": "Proportionality · AD ∥ EF & Collinear B–D–F–C",
+    "badge": "NSC P2 · Q11.1",
+    "caption": "AD ∥ EF; CG : GA = 3 : 2; CF = 2x and BC = 7x.",
+    "path": "diagrams/p2-q9-proportion.svg"
+  },
+  "p2-q10-circle-proof": {
+    "id": "p2-q10-circle-proof",
+    "title": "Cyclic Points P, S, T, R, Q with R̂VQ = 90°",
+    "badge": "NSC P2 · Q10",
+    "caption": "Chords QT and RS meet perpendicularly at V; Q̂₂ = 35° and Ŝ₁ = R̂.",
+    "path": "diagrams/p2-q10-circle-proof.svg"
+  },
+  "p2-q11-circle-thm-1": {
+    "id": "p2-q11-circle-thm-1",
+    "title": "Area Ratio · △GCF vs Quad GFDA",
+    "badge": "NSC P2 · Q11.1.3",
+    "caption": "Compare Area(△GCF) to Area(GFDA) where GF ∥ AD and CG : GA = 3 : 2.",
+    "path": "diagrams/p2-q11-circle-thm-1.svg"
+  },
+  "p2-q11-circle-thm-2": {
+    "id": "p2-q11-circle-thm-2",
+    "title": "Tangent QSV, Secant QZER & Parallel WE ∥ PQ",
+    "badge": "NSC P2 · Q11.2",
+    "caption": "QV is a tangent at S; QZER and PWR are straight lines; WE ∥ PQ.",
+    "path": "diagrams/p2-q11-circle-thm-2.svg"
+  }
+}

@@ -1,0 +1,115 @@
+name: Cyber-Exam Arena Web & Full-Stack CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "server/**"
+      - "public/**"
+      - "index.html"
+      - "package.json"
+      - "tsconfig.json"
+      - "vite.config.ts"
+      - ".github/workflows/web-fullstack-ci.yml"
+  pull_request:
+    paths:
+      - "src/**"
+      - "server/**"
+      - "public/**"
+      - "index.html"
+      - "package.json"
+      - "tsconfig.json"
+      - "vite.config.ts"
+      - ".github/workflows/web-fullstack-ci.yml"
+
+jobs:
+  quality-and-security-gate:
+    name: TypeCheck, Unit/API/SQLite Tests, Security Audit & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run strict TypeScript check, 119-puzzle QA, API/SQLite integration tests & production build
+        run: npm run check
+
+      - name: Security dependency audit (high/critical gate)
+        run: npm audit --audit-level=high
+
+      - name: Live server health & readiness smoke test
+        run: |
+          PORT=4199 CYBER_EXAMS_DB_PATH=/tmp/ci-cyber-exam-arena.sqlite npx tsx server/index.ts &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:4199/api/v1/ready | grep -q '"ready":true'; then
+              echo "Server readiness verified"
+              exit 0
+            fi
+            sleep 0.5
+          done
+          echo "Server failed readiness probe"
+          exit 1
+
+  postgres-integration:
+    name: PostgreSQL 18 Schema, Migration v3 & Live API Integration
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_postgres_password
+          POSTGRES_DB: cyberexamarena_pre-prod
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run PostgreSQL db:check (migrations v1..v5 + rival seeding)
+        env:
+          DATABASE_URL: postgresql://postgres:ci_postgres_password@127.0.0.1:5433/cyberexamarena_pre-prod?schema=public
+        run: npm run db:check
+
+      - name: Live PostgreSQL server readiness & auth/IDOR smoke test
+        env:
+          PORT: "4198"
+          NODE_ENV: production
+          DATABASE_URL: postgresql://postgres:ci_postgres_password@127.0.0.1:5433/cyberexamarena_pre-prod?schema=public
+        run: |
+          npx tsx server/index.ts &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:4198/api/v1/ready | grep -q '"engine":"postgresql"'; then
+              echo "PostgreSQL server readiness verified"
+              curl -sf http://127.0.0.1:4198/api/v1/ready | grep -q '"schemaVersion":5'
+              curl -sf http://127.0.0.1:4198/api/v1/openapi.json | grep -q '"openapi":"3.1.0"'
+              # Verify unauthenticated run submission is rejected with 401
+              STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" -d '{}' http://127.0.0.1:4198/api/v1/runs)
+              test "$STATUS" = "401"
+              exit 0
+            fi
+            sleep 0.5
+          done
+          echo "PostgreSQL server failed readiness probe"
+          exit 1

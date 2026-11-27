@@ -1,0 +1,25 @@
+[package]
+name = "cyber_platform"
+description = "Cross-platform ports and adapters for persistence, launch config, audio, and telemetry (Native + WASM)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+cyber_domain.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+directories.workspace = true
+clap.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys.workspace = true
+wasm-bindgen.workspace = true
+
+[lints]
+workspace = true

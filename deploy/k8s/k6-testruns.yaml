@@ -1,0 +1,110 @@
+# Kubernetes k6-operator TestRun CRDs (Run sequentially: Phase A -> Phase B -> Phase C)
+# Apply one TestRun at a time after seeding cyberexamarena_pre-prod (5,500 scholars / 25,000 runs).
+apiVersion: k6.io/v1alpha1
+kind: TestRun
+metadata:
+  name: cyber-exams-phase-a-1000vu
+spec:
+  parallelism: 1
+  arguments: --out experimental-prometheus-rw
+  script:
+    configMap:
+      name: cyber-exams-k6-scripts
+      file: 03-dashboard.js
+  runner:
+    env:
+      - name: BASE_URL
+        value: "http://cyber-exams-api:4000"
+      - name: VUS
+        value: "1000"
+      - name: WORKER_INDEX
+        value: "0"
+      - name: TOTAL_WORKERS
+        value: "1"
+      - name: TOTAL_SCHOLARS
+        value: "5000"
+      - name: RAMP_UP
+        value: "30s"
+      - name: HOLD
+        value: "120s"
+      - name: RAMP_DOWN
+        value: "30s"
+    resources:
+      requests:
+        cpu: "2"
+        memory: "2Gi"
+      limits:
+        cpu: "4"
+        memory: "4Gi"
+---
+apiVersion: k6.io/v1alpha1
+kind: TestRun
+metadata:
+  name: cyber-exams-phase-b-3000vu
+spec:
+  parallelism: 1
+  arguments: --out experimental-prometheus-rw
+  script:
+    configMap:
+      name: cyber-exams-k6-scripts
+      file: 05-db-stress.js
+  runner:
+    env:
+      - name: BASE_URL
+        value: "http://cyber-exams-api:4000"
+      - name: VUS
+        value: "3000"
+      - name: WORKER_INDEX
+        value: "0"
+      - name: TOTAL_WORKERS
+        value: "1"
+      - name: TOTAL_SCHOLARS
+        value: "5000"
+      - name: RAMP_UP
+        value: "45s"
+      - name: HOLD
+        value: "180s"
+      - name: RAMP_DOWN
+        value: "30s"
+    resources:
+      requests:
+        cpu: "4"
+        memory: "4Gi"
+      limits:
+        cpu: "8"
+        memory: "8Gi"
+---
+apiVersion: k6.io/v1alpha1
+kind: TestRun
+metadata:
+  name: cyber-exams-phase-c-5000vu-2workers
+spec:
+  parallelism: 2
+  arguments: --out experimental-prometheus-rw
+  script:
+    configMap:
+      name: cyber-exams-k6-scripts
+      file: 05-db-stress.js
+  runner:
+    env:
+      - name: BASE_URL
+        value: "http://cyber-exams-api:4000"
+      - name: VUS
+        value: "2500"
+      - name: TOTAL_WORKERS
+        value: "2"
+      - name: TOTAL_SCHOLARS
+        value: "5000"
+      - name: RAMP_UP
+        value: "45s"
+      - name: HOLD
+        value: "180s"
+      - name: RAMP_DOWN
+        value: "30s"
+    resources:
+      requests:
+        cpu: "4"
+        memory: "4Gi"
+      limits:
+        cpu: "8"
+        memory: "8Gi"

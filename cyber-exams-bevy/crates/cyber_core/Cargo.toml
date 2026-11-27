@@ -1,0 +1,20 @@
+[package]
+name = "cyber_core"
+description = "Headless Bevy ECS plugin, game states, resources, and event bus bridging cyber_domain and adapters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+cyber_domain.workspace = true
+cyber_platform.workspace = true
+tracing.workspace = true
+bevy = { workspace = true, features = ["bevy_state", "bevy_asset"] }
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

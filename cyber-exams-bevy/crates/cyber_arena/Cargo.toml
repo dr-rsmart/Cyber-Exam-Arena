@@ -1,0 +1,26 @@
+[package]
+name = "cyber_arena"
+description = "3D Bevy arena rendering, PBR nodes, picking, gizmos, camera rig, and spatial VFX/audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+cyber_domain.workspace = true
+cyber_core.workspace = true
+tracing.workspace = true
+bevy = { workspace = true, features = [
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_pbr",
+    "bevy_gizmos",
+    "bevy_picking",
+    "bevy_mesh_picking_backend",
+    "bevy_audio",
+    "bevy_state",
+    "bevy_asset",
+] }
+
+[lints]
+workspace = true

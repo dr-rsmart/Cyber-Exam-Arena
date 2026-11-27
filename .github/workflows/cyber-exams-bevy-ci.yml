@@ -1,0 +1,91 @@
+name: Cyber Exams Bevy CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cyber-exams-bevy/**"
+      - ".github/workflows/cyber-exams-bevy-ci.yml"
+  pull_request:
+    paths:
+      - "cyber-exams-bevy/**"
+      - ".github/workflows/cyber-exams-bevy-ci.yml"
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    working-directory: cyber-exams-bevy
+
+jobs:
+  fast-gate:
+    name: Format, Clippy, Headless ECS & WASM Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux Bevy build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2-dev libudev-dev pkg-config libx11-dev libxkbcommon-dev libwayland-dev
+
+      - name: Install Rust toolchain + wasm32 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: cyber-exams-bevy -> target
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Clippy strict workspace lints
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run pure domain + headless ECS + schedule ambiguity + asset contract tests
+        run: cargo test --workspace
+
+      - name: Verify wasm32-unknown-unknown compilation
+        run: cargo check --workspace --target wasm32-unknown-unknown
+
+      - name: Dependency audit (cargo-deny)
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: cyber-exams-bevy/Cargo.toml
+
+  wasm-release-and-smoke:
+    name: WASM Release, Size Budget & Playwright Smoke
+    runs-on: ubuntu-latest
+    needs: fast-gate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain + wasm32 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: cyber-exams-bevy -> target
+
+      - name: Install Trunk & wasm-opt
+        run: |
+          cargo install --locked trunk
+          sudo apt-get update && sudo apt-get install -y binaryen
+
+      - name: Build optimized WASM bundle
+        run: trunk build --release
+
+      - name: Enforce gzipped WASM size budget (<= 8 MB)
+        run: |
+          WASM_FILE=$(find dist -name "*.wasm" | head -n 1)
+          GZIP_BYTES=$(gzip -c "$WASM_FILE" | wc -c)
+          echo "Gzipped WASM size: ${GZIP_BYTES} bytes"
+          test "$GZIP_BYTES" -le 8388608

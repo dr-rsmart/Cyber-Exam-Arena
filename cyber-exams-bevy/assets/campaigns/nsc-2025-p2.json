@@ -1,0 +1,1477 @@
+{
+  "schema_version": 1,
+  "id": "nsc-2025-p2",
+  "code": "NSC 2025 · P2",
+  "name": "NSC Nov 2025 · Paper 2",
+  "short_name": "NSC 2025 P2",
+  "subtitle": "DBE Grade 12 Mathematics Paper 2 — All 54 sub-questions (Q1–Q11, 150 marks) with official Marking Guideline steps.",
+  "badge": "DBE PAPER 2 · 150 MARKS",
+  "aliases": [
+    "p2",
+    "nsc-2025-p2"
+  ],
+  "unlock_all_sectors": true,
+  "restore_integrity_between_sectors": true,
+  "sectors": [
+    {
+      "index": 1,
+      "code": "SECTOR 01",
+      "name": "Statistics & Regression",
+      "subtitle": "Master least-squares regression, correlation, cumulative frequency histograms, skewness, and standard deviation (Q1–Q2).",
+      "focus": "Q1–Q2 · 20 Marks · 9 Tasks",
+      "puzzle_count": 9,
+      "time_limit_sec": null,
+      "accent_hex": "#3DC5BD",
+      "secondary_hex": "#1E5C8A",
+      "is_boss": false,
+      "puzzles": [
+        {
+          "id": "p2-q1-1",
+          "category_label": "Regression · Least Squares Line",
+          "prompt_label": "Equation of regression line ŷ = a + bx",
+          "equation_display": "11 used cars: Age x (yrs) vs Price y (R)",
+          "secondary_line": null,
+          "exam_ref": "Q1.1",
+          "marks": 3,
+          "context_note": "Σx = 54, Σy = 2 404 000, n = 11. Press [B] to inspect the data table & scatter plot.",
+          "diagram_id": "p2-q1-stats",
+          "answers": [
+            "ŷ = 331 397.20 − 22 988.32x"
+          ],
+          "distractors": [
+            "ŷ = 22 988.32 − 331 397.20x",
+            "ŷ = 331 397.20 + 22 988.32x",
+            "ŷ = 218 545.45 − 22 988.32x",
+            "ŷ = 315 240.00 − 19 850.50x",
+            "ŷ = 342 110.50 − 25 120.15x"
+          ],
+          "hint_steps": [
+            "Enter the 11 (x; y) pairs from the table into STAT (A + BX) mode on a scientific calculator.",
+            "Read y-intercept a = 331 397.196… ≈ 331 397.20 and gradient b = −22 988.317… ≈ −22 988.32.",
+            "Write the least squares regression equation: ŷ = 331 397.20 − 22 988.32x."
+          ]
+        },
+        {
+          "id": "p2-q1-2",
+          "category_label": "Regression · Interpolation",
+          "prompt_label": "Estimate price of a 5-year-old car",
+          "equation_display": "ŷ = 331 397.20 − 22 988.32(5)",
+          "secondary_line": null,
+          "exam_ref": "Q1.2",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q1-stats",
+          "answers": [
+            "R216 455.60"
+          ],
+          "distractors": [
+            "R239 443.92",
+            "R193 467.28",
+            "R218 545.45",
+            "R226 000.00",
+            "R205 112.40"
+          ],
+          "hint_steps": [
+            "Substitute x = 5 into ŷ = 331 397.20 − 22 988.32x.",
+            "Compute 22 988.32 × 5 = 114 941.60.",
+            "Subtract: 331 397.20 − 114 941.60 = R216 455.60 (unrounded calculator: R216 455.61)."
+          ]
+        },
+        {
+          "id": "p2-q1-3",
+          "category_label": "Correlation · Reliability",
+          "prompt_label": "Validity of Q1.2 estimate & reason",
+          "equation_display": "Estimate at x = 5 yrs (data domain 2 ≤ x ≤ 8)",
+          "secondary_line": null,
+          "exam_ref": "Q1.3",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q1-stats",
+          "answers": [
+            "Valid · r = −0.95 (very strong)"
+          ],
+          "distractors": [
+            "Invalid · r = −0.95 is negative",
+            "Invalid · extrapolation outside data",
+            "Valid · r = +0.95 (positive)",
+            "Unreliable · weak correlation r = −0.45",
+            "Valid · exact car is in table"
+          ],
+          "hint_steps": [
+            "Compute the correlation coefficient from the 11 data pairs: r = −0.9465… ≈ −0.95.",
+            "Since |r| = 0.95 is very close to 1, there is a very strong negative linear correlation.",
+            "Furthermore x = 5 lies inside [2; 8] (interpolation), so the estimate is valid/reliable."
+          ]
+        },
+        {
+          "id": "p2-q1-4",
+          "category_label": "Regression · Gradient Meaning",
+          "prompt_label": "Average annual change in selling price",
+          "equation_display": "Gradient b = −22 988.32",
+          "secondary_line": null,
+          "exam_ref": "Q1.4",
+          "marks": 1,
+          "context_note": null,
+          "diagram_id": "p2-q1-stats",
+          "answers": [
+            "Decreases by R22 988.32/yr"
+          ],
+          "distractors": [
+            "Increases by R22 988.32/yr",
+            "Decreases by R331 397.20/yr",
+            "Decreases by R21 854.55/yr",
+            "Constant at R218 545.45/yr",
+            "Decreases by 95% per year"
+          ],
+          "hint_steps": [
+            "The gradient b of the regression line gives the average change in y per 1-unit increase in x.",
+            "Here b = −22 988.32 rands per year.",
+            "Thus the selling price decreases by R22 988.32 per year on average."
+          ]
+        },
+        {
+          "id": "p2-q2-1-1",
+          "category_label": "Cumulative Frequency · Sample Size",
+          "prompt_label": "Total people included in survey",
+          "equation_display": "Clinic waiting times: 0 < t ≤ 100",
+          "secondary_line": null,
+          "exam_ref": "Q2.1.1",
+          "marks": 1,
+          "context_note": "Cumulative frequencies: 16, 40, 59, 67, 70 across 20-minute classes.",
+          "diagram_id": "p2-q2-regression",
+          "answers": [
+            70
+          ],
+          "distractors": [
+            100,
+            67,
+            252,
+            59,
+            80
+          ],
+          "hint_steps": [
+            "The last row of a cumulative frequency table gives the total number of observations N.",
+            "For 0 < t ≤ 100, the cumulative frequency is 70.",
+            "Therefore 70 people were included in the survey."
+          ]
+        },
+        {
+          "id": "p2-q2-1-2",
+          "category_label": "Cumulative Frequency · Interval Count",
+          "prompt_label": "People waiting 40 < t ≤ 80 min",
+          "equation_display": "CF(40) = 40  ,  CF(80) = 67",
+          "secondary_line": null,
+          "exam_ref": "Q2.1.2",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q2-regression",
+          "answers": [
+            27
+          ],
+          "distractors": [
+            19,
+            8,
+            30,
+            40,
+            51
+          ],
+          "hint_steps": [
+            "Read cumulative frequency up to 80 minutes: CF(80) = 67.",
+            "Read cumulative frequency up to 40 minutes: CF(40) = 40.",
+            "Subtract: 67 − 40 = 27 people."
+          ]
+        },
+        {
+          "id": "p2-q2-1-3",
+          "category_label": "Histogram · Class Frequencies",
+          "prompt_label": "Bar heights for the 5 class intervals",
+          "equation_display": "CF: 16 , 40 , 59 , 67 , 70",
+          "secondary_line": "Classes: (0;20], (20;40], (40;60], (60;80], (80;100]",
+          "exam_ref": "Q2.1.3",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p2-q2-regression",
+          "answers": [
+            "16 ; 24 ; 19 ; 8 ; 3"
+          ],
+          "distractors": [
+            "16 ; 40 ; 59 ; 67 ; 70",
+            "16 ; 24 ; 19 ; 8 ; 70",
+            "16 ; 20 ; 19 ; 12 ; 3",
+            "8 ; 24 ; 19 ; 16 ; 3",
+            "16 ; 26 ; 17 ; 8 ; 3"
+          ],
+          "hint_steps": [
+            "Subtract consecutive cumulative frequencies to get individual class frequencies fᵢ.",
+            "f₁ = 16, f₂ = 40 − 16 = 24, f₃ = 59 − 40 = 19, f₄ = 67 − 59 = 8, f₅ = 70 − 67 = 3.",
+            "Plot contiguous bars of heights 16 ; 24 ; 19 ; 8 ; 3 (check sum = 70)."
+          ]
+        },
+        {
+          "id": "p2-q2-1-4",
+          "category_label": "Histogram · Distribution Shape",
+          "prompt_label": "Comment on skewness of the data",
+          "equation_display": "Class frequencies: 16 , 24 , 19 , 8 , 3",
+          "secondary_line": null,
+          "exam_ref": "Q2.1.4",
+          "marks": 1,
+          "context_note": null,
+          "diagram_id": "p2-q2-regression",
+          "answers": [
+            "Positively skewed (right)"
+          ],
+          "distractors": [
+            "Negatively skewed (left)",
+            "Symmetrical",
+            "Bimodal",
+            "Uniform",
+            "Zero variance"
+          ],
+          "hint_steps": [
+            "Most patients (16 + 24 = 40 of 70) waited ≤ 40 minutes, forming a peak on the left.",
+            "Frequencies taper off into a longer tail on the right (8 and 3 in 60–100 min).",
+            "Hence the data is positively skewed (skewed to the right)."
+          ]
+        },
+        {
+          "id": "p2-q2-2",
+          "category_label": "Standard Deviation · Outliers",
+          "prompt_label": "Players outside 1 SD of the mean",
+          "equation_display": "8 scores: 11; 14; 19; 20; 8; 10; 2; 14 · Mean(9) = 12",
+          "secondary_line": null,
+          "exam_ref": "Q2.2",
+          "marks": 5,
+          "context_note": "Mean of all 9 basketball players is 12. First find the 9th player score.",
+          "diagram_id": null,
+          "answers": [
+            3
+          ],
+          "distractors": [
+            2,
+            4,
+            5,
+            1,
+            6
+          ],
+          "hint_steps": [
+            "Sum of all 9 scores = 9 × 12 = 108; sum of given 8 scores = 98 → 9th score x = 10.",
+            "For {2, 8, 10, 10, 11, 14, 14, 19, 20}, population SD σ = 5.23, so (x̄ − σ ; x̄ + σ) = (6.77 ; 17.23).",
+            "Scores outside (6.77 ; 17.23) are 2, 19, and 20 → 3 players."
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "code": "SECTOR 02",
+      "name": "Analytical Geometry",
+      "subtitle": "Solve parallelogram PQRS altitudes/areas and circle M(p; q) chords, x-intercepts, and tangent angles (Q3–Q4).",
+      "focus": "Q3–Q4 · 39 Marks · 15 Tasks",
+      "puzzle_count": 15,
+      "time_limit_sec": null,
+      "accent_hex": "#B09555",
+      "secondary_hex": "#D1B675",
+      "is_boss": false,
+      "puzzles": [
+        {
+          "id": "p2-q3-1",
+          "category_label": "Analytical · Distance Formula",
+          "prompt_label": "Length of QR in simplest surd form",
+          "equation_display": "Q(−4; −6)  and  R(12; 2)",
+          "secondary_line": null,
+          "exam_ref": "Q3.1",
+          "marks": 2,
+          "context_note": "PQRS is a parallelogram with P(−1; 8), Q(−4; −6), R(12; 2), and PT ⊥ QR.",
+          "diagram_id": "p2-q3-analytical-triangle",
+          "answers": [
+            "8√5"
+          ],
+          "distractors": [
+            "4√5",
+            "16√5",
+            "4√10",
+            "8√2",
+            "2√80"
+          ],
+          "hint_steps": [
+            "Apply d = √[(x₂ − x₁)² + (y₂ − y₁)²] to Q(−4; −6) and R(12; 2).",
+            "QR = √[(12 − (−4))² + (2 − (−6))²] = √(16² + 8²) = √(256 + 64) = √320.",
+            "Simplify surd: √320 = √(64 × 5) = 8√5."
+          ]
+        },
+        {
+          "id": "p2-q3-2",
+          "category_label": "Analytical · Gradient",
+          "prompt_label": "Calculate the gradient of QR",
+          "equation_display": "Q(−4; −6)  and  R(12; 2)",
+          "secondary_line": null,
+          "exam_ref": "Q3.2",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q3-analytical-triangle",
+          "answers": [
+            "1/2"
+          ],
+          "distractors": [
+            "−1/2",
+            "2",
+            "−2",
+            "1/4",
+            "3/4"
+          ],
+          "hint_steps": [
+            "Use m = (y_R − y_Q) / (x_R − x_Q).",
+            "Substitute Q(−4; −6) and R(12; 2): m_QR = [2 − (−6)] / [12 − (−4)] = 8 / 16.",
+            "Simplify: m_QR = 1/2."
+          ]
+        },
+        {
+          "id": "p2-q3-3",
+          "category_label": "Analytical · Inclination Angle",
+          "prompt_label": "Angle of inclination of QR",
+          "equation_display": "tan θ = m_QR = 1/2",
+          "secondary_line": null,
+          "exam_ref": "Q3.3",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q3-analytical-triangle",
+          "answers": [
+            "26.57°"
+          ],
+          "distractors": [
+            "63.43°",
+            "153.43°",
+            "30.00°",
+            "24.57°",
+            "45.00°"
+          ],
+          "hint_steps": [
+            "The angle of inclination θ satisfies tan θ = m_QR = 1/2.",
+            "Since m_QR > 0, θ is acute: θ = arctan(1/2).",
+            "Evaluate to 2 decimal places: θ = 26.57°."
+          ]
+        },
+        {
+          "id": "p2-q3-4",
+          "category_label": "Analytical · Straight Line",
+          "prompt_label": "Equation of QR in form y = mx + c",
+          "equation_display": "m_QR = 1/2  through  R(12; 2)",
+          "secondary_line": null,
+          "exam_ref": "Q3.4",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q3-analytical-triangle",
+          "answers": [
+            "y = ½x − 4"
+          ],
+          "distractors": [
+            "y = ½x + 4",
+            "y = −2x + 26",
+            "y = ½x − 8",
+            "y = 2x − 22",
+            "y = ½x − 2"
+          ],
+          "hint_steps": [
+            "Substitute m = 1/2 and R(12; 2) into y = mx + c.",
+            "2 = (1/2)(12) + c → 2 = 6 + c → c = −4.",
+            "Equation of QR: y = ½x − 4."
+          ]
+        },
+        {
+          "id": "p2-q3-5",
+          "category_label": "Parallelogram · Fourth Vertex",
+          "prompt_label": "Write down coordinates of S",
+          "equation_display": "P(−1; 8) , Q(−4; −6) , R(12; 2)",
+          "secondary_line": null,
+          "exam_ref": "Q3.5",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q3-analytical-triangle",
+          "answers": [
+            "(15; 16)"
+          ],
+          "distractors": [
+            "(9; 16)",
+            "(15; 14)",
+            "(13; 10)",
+            "(−17; 0)",
+            "(16; 15)"
+          ],
+          "hint_steps": [
+            "In parallelogram PQRS, vector PS equals vector QR: (x_R − x_Q ; y_R − y_Q) = (+16 ; +8).",
+            "Add (+16 ; +8) to P(−1; 8): x_S = −1 + 16 = 15 and y_S = 8 + 8 = 16.",
+            "Coordinates of S are (15; 16)."
+          ]
+        },
+        {
+          "id": "p2-q3-6",
+          "category_label": "Analytical · Perpendicular Foot",
+          "prompt_label": "Determine coordinates of T",
+          "equation_display": "PT ⊥ QR  with  P(−1; 8)  and  QR: y = ½x − 4",
+          "secondary_line": null,
+          "exam_ref": "Q3.6",
+          "marks": 5,
+          "context_note": null,
+          "diagram_id": "p2-q3-analytical-triangle",
+          "answers": [
+            "(4; −2)"
+          ],
+          "distractors": [
+            "(2; −3)",
+            "(6; −1)",
+            "(4; 2)",
+            "(−4; −6)",
+            "(5; −1.5)"
+          ],
+          "hint_steps": [
+            "Since PT ⊥ QR and m_QR = 1/2, m_PT = −2.",
+            "Line PT through P(−1; 8): y − 8 = −2(x + 1) → y = −2x + 6.",
+            "Intersect with y = ½x − 4: −2x + 6 = ½x − 4 → (5/2)x = 10 → x = 4, y = −2 → T(4; −2)."
+          ]
+        },
+        {
+          "id": "p2-q3-7",
+          "category_label": "Parallelogram · Area",
+          "prompt_label": "Calculate area of PQRS",
+          "equation_display": "Base QR = 8√5  ,  Height PT from P(−1; 8) to T(4; −2)",
+          "secondary_line": null,
+          "exam_ref": "Q3.7",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p2-q3-analytical-triangle",
+          "answers": [
+            200
+          ],
+          "distractors": [
+            100,
+            160,
+            240,
+            180,
+            400
+          ],
+          "hint_steps": [
+            "Calculate perpendicular height PT = √[(4 − (−1))² + (−2 − 8)²] = √(25 + 100) = √125 = 5√5.",
+            "Area of parallelogram PQRS = base × perpendicular height = QR × PT.",
+            "Evaluate: 8√5 × 5√5 = 40 × 5 = 200 square units."
+          ]
+        },
+        {
+          "id": "p2-q4-1",
+          "category_label": "Circle Geometry · Centre x-Coord",
+          "prompt_label": "Write down the value of p",
+          "equation_display": "Centre M(p; q)  and  E(−6; −1) on vertical line MDEC",
+          "secondary_line": null,
+          "exam_ref": "Q4.1",
+          "marks": 1,
+          "context_note": "M, D, E, C lie on a line parallel to the y-axis; AD = q − 1; AC & BC are tangents.",
+          "diagram_id": "p2-q4-analytical-circle",
+          "answers": [
+            -6
+          ],
+          "distractors": [
+            6,
+            -1,
+            4,
+            -4,
+            -3
+          ],
+          "hint_steps": [
+            "Line MDEC is parallel to the y-axis, so all points on it share the same x-coordinate.",
+            "Since E(−6; −1) lies on MDEC, x_M = −6.",
+            "Therefore p = −6."
+          ]
+        },
+        {
+          "id": "p2-q4-2",
+          "category_label": "Circle Chord · Pythagoras Proof",
+          "prompt_label": "Select Pythagoras equation in △AMD",
+          "equation_display": "Radius AM = ME = q + 1 , AD = q − 1 , MD = q",
+          "secondary_line": "Prove that q = 4",
+          "exam_ref": "Q4.2",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": "p2-q4-analytical-circle",
+          "answers": [
+            "(q + 1)² = (q − 1)² + q²"
+          ],
+          "distractors": [
+            "(q − 1)² = (q + 1)² + q²",
+            "q² = (q + 1)² + (q − 1)²",
+            "(q + 1)² = q² − (q − 1)²",
+            "(q + 6)² = (q − 1)² + q²",
+            "q + 1 = (q − 1) + q"
+          ],
+          "hint_steps": [
+            "Radius r = ME = q − (−1) = q + 1, so AM = q + 1; in right-angled △AMD, MD = q and AD = q − 1.",
+            "By Pythagoras: AM² = AD² + MD² → (q + 1)² = (q − 1)² + q².",
+            "Expand: q² + 2q + 1 = q² − 2q + 1 + q² → q² − 4q = 0 → q = 4 (since q > 0)."
+          ]
+        },
+        {
+          "id": "p2-q4-3",
+          "category_label": "Circle · Standard Equation",
+          "prompt_label": "Equation of circle (x − a)² + (y − b)² = r²",
+          "equation_display": "Centre M(−6; 4)  ,  E(−6; −1) on circle",
+          "secondary_line": null,
+          "exam_ref": "Q4.3",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q4-analytical-circle",
+          "answers": [
+            "(x + 6)² + (y − 4)² = 25"
+          ],
+          "distractors": [
+            "(x − 6)² + (y + 4)² = 25",
+            "(x + 6)² + (y − 4)² = 5",
+            "(x + 6)² + (y − 4)² = 16",
+            "(x − 6)² + (y − 4)² = 25",
+            "(x + 6)² + (y + 4)² = 25"
+          ],
+          "hint_steps": [
+            "Centre is M(−6; 4) and radius r = q + 1 = 4 + 1 = 5, so r² = 25.",
+            "Substitute a = −6, b = 4, r² = 25 into (x − a)² + (y − b)² = r².",
+            "Result: (x + 6)² + (y − 4)² = 25."
+          ]
+        },
+        {
+          "id": "p2-q4-4",
+          "category_label": "Circle Chord · Perpendicular Bisector",
+          "prompt_label": "Write down the length of DB",
+          "equation_display": "MD ⊥ AB  and  AD = q − 1  (with q = 4)",
+          "secondary_line": null,
+          "exam_ref": "Q4.4",
+          "marks": 1,
+          "context_note": null,
+          "diagram_id": "p2-q4-analytical-circle",
+          "answers": [
+            3
+          ],
+          "distractors": [
+            4,
+            5,
+            6,
+            2,
+            1
+          ],
+          "hint_steps": [
+            "MD is drawn from centre M perpendicular to chord AB (on the x-axis).",
+            "Line from centre ⊥ to chord bisects the chord: DB = AD.",
+            "Since AD = q − 1 = 4 − 1 = 3, DB = 3 units."
+          ]
+        },
+        {
+          "id": "p2-q4-5",
+          "category_label": "Circle · x-Intercepts",
+          "prompt_label": "Lock coordinates of A and B",
+          "equation_display": "D(−6; 0)  with  AD = DB = 3",
+          "secondary_line": null,
+          "exam_ref": "Q4.5",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p2-q4-analytical-circle",
+          "answers": [
+            "A(−9; 0)",
+            "B(−3; 0)"
+          ],
+          "distractors": [
+            "A(−10; 0)",
+            "B(−2; 0)",
+            "A(−3; 0)",
+            "B(3; 0)"
+          ],
+          "hint_steps": [
+            "Point D lies on the x-axis at (−6; 0) with A to the left and B to the right.",
+            "Subtract 3 units for A: (−6 − 3; 0) = A(−9; 0).",
+            "Add 3 units for B: (−6 + 3; 0) = B(−3; 0)."
+          ]
+        },
+        {
+          "id": "p2-q4-6",
+          "category_label": "Circle · Tangent Line",
+          "prompt_label": "Equation of tangent BC",
+          "equation_display": "Centre M(−6; 4)  ,  point of contact B(−3; 0)",
+          "secondary_line": null,
+          "exam_ref": "Q4.6",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": "p2-q4-analytical-circle",
+          "answers": [
+            "y = ¾x + 9/4"
+          ],
+          "distractors": [
+            "y = −¾x − 9/4",
+            "y = 4/3x + 4",
+            "y = ¾x − 9/4",
+            "y = −4/3x − 4",
+            "y = ¾x + 3"
+          ],
+          "hint_steps": [
+            "Gradient of radius MB: m_MB = (4 − 0) / (−6 − (−3)) = −4/3.",
+            "Since radius ⊥ tangent (MB ⊥ BC), m_BC = +3/4.",
+            "Substitute B(−3; 0): 0 = (3/4)(−3) + c → c = 9/4 → y = ¾x + 9/4."
+          ]
+        },
+        {
+          "id": "p2-q4-7",
+          "category_label": "Circle Tangents · Intersection",
+          "prompt_label": "Determine coordinates of C",
+          "equation_display": "C lies on x = −6  and  BC: y = ¾x + 9/4",
+          "secondary_line": null,
+          "exam_ref": "Q4.7",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q4-analytical-circle",
+          "answers": [
+            "(−6; −9/4)"
+          ],
+          "distractors": [
+            "(−6; −3)",
+            "(−6; −9/2)",
+            "(−6; 9/4)",
+            "(−3; −9/4)",
+            "(−6; −15/4)"
+          ],
+          "hint_steps": [
+            "Point C lies on the vertical line MDEC, so x_C = −6.",
+            "Substitute x = −6 into tangent BC: y_C = (3/4)(−6) + 9/4 = −18/4 + 9/4 = −9/4.",
+            "Thus C(−6; −9/4) [or (−6; −2.25)]."
+          ]
+        },
+        {
+          "id": "p2-q4-8",
+          "category_label": "Circle Tangents · Included Angle",
+          "prompt_label": "Calculate the size of AĈB",
+          "equation_display": "In right △CDB: DB = 3  and  DC = 9/4",
+          "secondary_line": null,
+          "exam_ref": "Q4.8",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": "p2-q4-analytical-circle",
+          "answers": [
+            "106.26°"
+          ],
+          "distractors": [
+            "53.13°",
+            "73.74°",
+            "90.00°",
+            "126.87°",
+            "36.87°"
+          ],
+          "hint_steps": [
+            "In right-angled △CDB at D(−6; 0): tan(DĈB) = DB / DC = 3 / (9/4) = 4/3.",
+            "Solve DĈB = arctan(4/3) = 53.13°.",
+            "By symmetry of tangents AC and BC from C: AĈB = 2 × 53.13° = 106.26°."
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "code": "SECTOR 03",
+      "name": "Trigonometry, Graphs & 3D",
+      "subtitle": "Crack k-ratios, reductions, difference-of-cubes identities, AP general solutions, trig graphs, and 3D laptop trig (Q5–Q8).",
+      "focus": "Q5–Q8 · 50 Marks · 16 Tasks",
+      "puzzle_count": 16,
+      "time_limit_sec": 120,
+      "accent_hex": "#6B7CF5",
+      "secondary_hex": "#3DC5BD",
+      "is_boss": false,
+      "puzzles": [
+        {
+          "id": "p2-q5-1-1",
+          "category_label": "Trig Ratios · Co-functions",
+          "prompt_label": "Find cos 40° in terms of k",
+          "equation_display": "Given: tan 50° = k  (no calculator)",
+          "secondary_line": null,
+          "exam_ref": "Q5.1.1",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q5-cartesian-trig",
+          "answers": [
+            "k / √(k² + 1)"
+          ],
+          "distractors": [
+            "1 / √(k² + 1)",
+            "k / √(1 − k²)",
+            "√(k² + 1) / k",
+            "1 / k",
+            "k / (k² + 1)"
+          ],
+          "hint_steps": [
+            "Draw a right-angled triangle for 50° with opp = k, adj = 1, and hyp = √(k² + 1).",
+            "Use the co-function identity: cos 40° = sin 50°.",
+            "Read off sin 50° = opp / hyp = k / √(k² + 1)."
+          ]
+        },
+        {
+          "id": "p2-q5-1-2",
+          "category_label": "Trig · Double-Angle Identities",
+          "prompt_label": "Express in terms of k",
+          "equation_display": "(2 sin 25° cos 25°) / (−2 + 4 sin² 25°)",
+          "secondary_line": "Given: tan 50° = k",
+          "exam_ref": "Q5.1.2",
+          "marks": 5,
+          "context_note": null,
+          "diagram_id": "p2-q5-cartesian-trig",
+          "answers": [
+            "−k / 2"
+          ],
+          "distractors": [
+            "k / 2",
+            "−2k",
+            "−1 / (2k)",
+            "2k",
+            "−k / 4"
+          ],
+          "hint_steps": [
+            "Numerator: 2 sin 25° cos 25° = sin(2 × 25°) = sin 50°.",
+            "Denominator: factor −2 → −2(1 − 2 sin² 25°) = −2 cos 50°.",
+            "Divide: sin 50° / (−2 cos 50°) = −½ tan 50° = −k / 2."
+          ]
+        },
+        {
+          "id": "p2-q5-1-3",
+          "category_label": "Trig · Compound / Double Angle",
+          "prompt_label": "Find sin 10° in terms of k",
+          "equation_display": "sin 10°  given  tan 50° = k",
+          "secondary_line": null,
+          "exam_ref": "Q5.1.3",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": "p2-q5-cartesian-trig",
+          "answers": [
+            "(k² − 1) / (k² + 1)"
+          ],
+          "distractors": [
+            "(1 − k²) / (k² + 1)",
+            "2k / (k² + 1)",
+            "(k² − 1) / √(k² + 1)",
+            "k² / (k² + 1)",
+            "(2k² − 1) / (k² + 1)"
+          ],
+          "hint_steps": [
+            "Write sin 10° = cos 80° = cos(2 × 40°) [or sin(50° − 40°)].",
+            "Apply double-angle formula: cos(2 × 40°) = 2 cos² 40° − 1.",
+            "Substitute cos 40° = k / √(k² + 1): 2k²/(k² + 1) − 1 = (k² − 1) / (k² + 1)."
+          ]
+        },
+        {
+          "id": "p2-q5-2-1",
+          "category_label": "Trig · Reduction Formulae",
+          "prompt_label": "Simplify to a single trig ratio",
+          "equation_display": "[sin(540° + x) · cos(90° + x)] / sin(−x)",
+          "secondary_line": null,
+          "exam_ref": "Q5.2.1",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "−sin x"
+          ],
+          "distractors": [
+            "sin x",
+            "−cos x",
+            "cos x",
+            "−tan x",
+            "sin² x"
+          ],
+          "hint_steps": [
+            "Reduce sin(540° + x) = sin(180° + x) = −sin x.",
+            "Reduce cos(90° + x) = −sin x and sin(−x) = −sin x.",
+            "Substitute and cancel: [(−sin x)(−sin x)] / (−sin x) = −sin x."
+          ]
+        },
+        {
+          "id": "p2-q5-2-2",
+          "category_label": "Trig · Sign Interval",
+          "prompt_label": "Values of x ∈ [0°; 360°] where > 0",
+          "equation_display": "[sin(540° + x) · cos(90° + x)] / sin(−x) > 0",
+          "secondary_line": null,
+          "exam_ref": "Q5.2.2",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "180° < x < 360°"
+          ],
+          "distractors": [
+            "0° < x < 180°",
+            "180° ≤ x ≤ 360°",
+            "90° < x < 270°",
+            "270° < x < 360°",
+            "0° ≤ x ≤ 180°"
+          ],
+          "hint_steps": [
+            "From Q5.2.1 the expression simplifies to −sin x (with sin(−x) ≠ 0, so x ≠ 0°, 180°, 360°).",
+            "Require −sin x > 0 → sin x < 0.",
+            "On [0°; 360°], sin x < 0 in Quadrants III and IV: 180° < x < 360°."
+          ]
+        },
+        {
+          "id": "p2-q6-1",
+          "category_label": "Trig Identity · Difference of Cubes",
+          "prompt_label": "Select the combined LHS fraction",
+          "equation_display": "tan(180° − x)(1 − cos²x) + cos²x",
+          "secondary_line": "Prove = −(sin x − cos x)(1 + sin x cos x) / cos x",
+          "exam_ref": "Q6.1",
+          "marks": 6,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "(cos³x − sin³x) / cos x"
+          ],
+          "distractors": [
+            "(sin³x − cos³x) / cos x",
+            "(cos³x + sin³x) / cos x",
+            "(cos²x − sin²x) / cos x",
+            "(1 − 2 sin³x) / cos x",
+            "(cos³x − sin³x) / sin x"
+          ],
+          "hint_steps": [
+            "Reduce LHS: tan(180° − x) = −tan x = −sin x / cos x and 1 − cos²x = sin²x.",
+            "LHS = (−sin x / cos x)(sin²x) + cos²x = (−sin³x + cos³x) / cos x = (cos³x − sin³x) / cos x.",
+            "Factorise −(sin³x − cos³x)/cos x = −(sin x − cos x)(sin²x + sin x cos x + cos²x)/cos x = RHS."
+          ]
+        },
+        {
+          "id": "p2-q6-2",
+          "category_label": "Trig & Sequence · General Solution",
+          "prompt_label": "General solution of x (non-constant AP)",
+          "equation_display": "AP: sin²x  ;  cos²x  ;  ½ sin 2x",
+          "secondary_line": "Sequence is NOT constant (k ∈ ℤ)",
+          "exam_ref": "Q6.2",
+          "marks": 7,
+          "context_note": null,
+          "diagram_id": null,
+          "answers": [
+            "116.57° + k·180°"
+          ],
+          "distractors": [
+            "45° + k·180°",
+            "63.43° + k·180°",
+            "153.43° + k·180°",
+            "116.57° + k·360°",
+            "26.57° + k·180°"
+          ],
+          "hint_steps": [
+            "Equate common differences T₂ − T₁ = T₃ − T₂: cos²x − sin²x = sin x cos x − cos²x.",
+            "Rearrange: 2 cos²x − sin x cos x − sin²x = 0 → (2 cos x + sin x)(cos x − sin x) = 0 → tan x = −2 or tan x = 1.",
+            "Reject tan x = 1 (gives constant AP ½; ½; ½). From tan x = −2: x = 180° − 63.43° + k·180° = 116.57° + k·180°."
+          ]
+        },
+        {
+          "id": "p2-q7-1",
+          "category_label": "Trig Graphs · Period",
+          "prompt_label": "Write down the period of f",
+          "equation_display": "f(x) = cos 2x  on  [−135°; 135°]",
+          "secondary_line": null,
+          "exam_ref": "Q7.1",
+          "marks": 1,
+          "context_note": null,
+          "diagram_id": "p2-q6-trig-graphs",
+          "answers": [
+            "180°"
+          ],
+          "distractors": [
+            "360°",
+            "90°",
+            "270°",
+            "135°",
+            "45°"
+          ],
+          "hint_steps": [
+            "For f(x) = cos(kx), the period is 360° / k.",
+            "Substitute k = 2: Period = 360° / 2.",
+            "Period of f = 180°."
+          ]
+        },
+        {
+          "id": "p2-q7-2",
+          "category_label": "Trig Sketch · g(x) = tan 2x − 1",
+          "prompt_label": "Lock asymptotes & x-intercepts of g",
+          "equation_display": "g(x) = tan 2x − 1  for  x ∈ [−135°; 135°]",
+          "secondary_line": "y-intercept is (0°; −1)",
+          "exam_ref": "Q7.2",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p2-q6-trig-graphs",
+          "answers": [
+            "x = ±45°, ±135°",
+            "−67.5°, 22.5°, 112.5°"
+          ],
+          "distractors": [
+            "x = ±90°",
+            "−45°, 45°, 135°",
+            "x = 0°, ±90°",
+            "−22.5°, 67.5°"
+          ],
+          "hint_steps": [
+            "Period of tan 2x is 90°; asymptotes where 2x = ±90°, ±270° → x = ±45°, ±135°.",
+            "For x-intercepts set tan 2x − 1 = 0 → tan 2x = 1 → 2x = 45° + k·180° → x = 22.5° + k·90°.",
+            "In [−135°; 135°], x-intercepts are −67.5°, 22.5°, 112.5° and y-intercept is (0°; −1)."
+          ]
+        },
+        {
+          "id": "p2-q7-3",
+          "category_label": "Trig Graphs · Phase Shift",
+          "prompt_label": "Shift f 45° left: simplest form of h",
+          "equation_display": "h(x) = f(x + 45°) = cos 2(x + 45°)",
+          "secondary_line": null,
+          "exam_ref": "Q7.3",
+          "marks": 1,
+          "context_note": null,
+          "diagram_id": "p2-q6-trig-graphs",
+          "answers": [
+            "h(x) = −sin 2x"
+          ],
+          "distractors": [
+            "h(x) = sin 2x",
+            "h(x) = cos(2x + 45°)",
+            "h(x) = −cos 2x",
+            "h(x) = sin(2x + 45°)",
+            "h(x) = cos 2x − 1"
+          ],
+          "hint_steps": [
+            "Shifting f(x) = cos 2x by 45° left replaces x with (x + 45°): h(x) = cos(2x + 90°).",
+            "Apply co-function reduction cos(90° + θ) = −sin θ with θ = 2x.",
+            "Simplest form: h(x) = −sin 2x."
+          ]
+        },
+        {
+          "id": "p2-q7-4",
+          "category_label": "Trig Graphs · Range",
+          "prompt_label": "Write down the range of h",
+          "equation_display": "h(x) = −sin 2x",
+          "secondary_line": null,
+          "exam_ref": "Q7.4",
+          "marks": 1,
+          "context_note": null,
+          "diagram_id": "p2-q6-trig-graphs",
+          "answers": [
+            "[−1; 1]"
+          ],
+          "distractors": [
+            "[−2; 2]",
+            "(−1; 1)",
+            "[0; 1]",
+            "[−1; 0]",
+            "[−135°; 135°]"
+          ],
+          "hint_steps": [
+            "A horizontal translation does not alter minimum or maximum y-values.",
+            "Amplitude of h(x) = −sin 2x is 1 with no vertical shift.",
+            "Range of h: y ∈ [−1; 1]."
+          ]
+        },
+        {
+          "id": "p2-q7-5",
+          "category_label": "Trig Graphs · Product Inequality",
+          "prompt_label": "Solve on [0°; 135°]",
+          "equation_display": "(1 − tan 2x) cos 2x ≥ 0",
+          "secondary_line": null,
+          "exam_ref": "Q7.5",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": "p2-q6-trig-graphs",
+          "answers": [
+            "[0°; 22.5°] ∪ [112.5°; 135°)"
+          ],
+          "distractors": [
+            "[0°; 22.5°] ∪ [112.5°; 135°]",
+            "[22.5°; 45°) ∪ [90°; 112.5°]",
+            "[0°; 45°) ∪ [90°; 135°)",
+            "[22.5°; 112.5°]",
+            "[0°; 22.5°] ∪ (45°; 90°]"
+          ],
+          "hint_steps": [
+            "Rewrite (1 − tan 2x) cos 2x ≥ 0 as −(tan 2x − 1) cos 2x ≥ 0 → g(x) · f(x) ≤ 0.",
+            "On [0°; 22.5°], f(x) ≥ 0 and g(x) ≤ 0 → product ≤ 0.",
+            "On [112.5°; 135°), f(x) ≤ 0 and g(x) ≥ 0 → product ≤ 0 (exclude asymptote x = 135°; at x = 45°, g is undefined)."
+          ]
+        },
+        {
+          "id": "p2-q8-1",
+          "category_label": "3D Trig · Screen Dimensions",
+          "prompt_label": "Select area equation proving AB = 18 cm",
+          "equation_display": "Rectangle ABCD: Area = 648 cm² , BC = 2AB",
+          "secondary_line": null,
+          "exam_ref": "Q8.1",
+          "marks": 2,
+          "context_note": "Open laptop: upright screen ABCD ⊥ horizontal keyboard KBCL; BK = AB, K̂BC = 104°, B̂KC = 52.6°.",
+          "diagram_id": "p2-q7-3d-trig",
+          "answers": [
+            "2AB² = 648"
+          ],
+          "distractors": [
+            "AB² = 648",
+            "3AB = 648",
+            "4AB² = 648",
+            "AB + 2AB = 648",
+            "½AB(2AB) = 648"
+          ],
+          "hint_steps": [
+            "Area of rectangular screen ABCD is AB × BC = 648.",
+            "Substitute BC = 2AB: AB(2AB) = 648 → 2AB² = 648.",
+            "Divide by 2: AB² = 324 → AB = √324 = 18 cm."
+          ]
+        },
+        {
+          "id": "p2-q8-2",
+          "category_label": "3D Trig · Screen Diagonal",
+          "prompt_label": "Calculate length of AC",
+          "equation_display": "In right △ABC: AB = 18 cm , BC = 36 cm",
+          "secondary_line": null,
+          "exam_ref": "Q8.2",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q7-3d-trig",
+          "answers": [
+            "40.25 cm"
+          ],
+          "distractors": [
+            "31.18 cm",
+            "25.46 cm",
+            "54.00 cm",
+            "38.12 cm",
+            "42.50 cm"
+          ],
+          "hint_steps": [
+            "Since BC = 2AB, BC = 2(18) = 36 cm, and ÂBC = 90°.",
+            "Apply Pythagoras in △ABC: AC² = 18² + 36² = 324 + 1 296 = 1 620.",
+            "AC = √1 620 = 18√5 ≈ 40.25 cm."
+          ]
+        },
+        {
+          "id": "p2-q8-3",
+          "category_label": "3D Trig · Sine Rule in △BKC",
+          "prompt_label": "Calculate length of KC",
+          "equation_display": "BC = 36 cm , K̂BC = 104° , B̂KC = 52.6°",
+          "secondary_line": null,
+          "exam_ref": "Q8.3",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q7-3d-trig",
+          "answers": [
+            "43.97 cm"
+          ],
+          "distractors": [
+            "29.48 cm",
+            "45.32 cm",
+            "37.10 cm",
+            "41.25 cm",
+            "48.60 cm"
+          ],
+          "hint_steps": [
+            "Work in horizontal keyboard triangle △BKC.",
+            "Apply the Sine Rule: KC / sin 104° = 36 / sin 52.6°.",
+            "Evaluate: KC = (36 sin 104°) / sin 52.6° = 43.97 cm."
+          ]
+        },
+        {
+          "id": "p2-q8-4",
+          "category_label": "3D Trig · Cosine Rule in △AKC",
+          "prompt_label": "Calculate the size of KÂC",
+          "equation_display": "AK = 18√2 , AC = 18√5 , KC = 43.97",
+          "secondary_line": null,
+          "exam_ref": "Q8.4",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": "p2-q7-3d-trig",
+          "answers": [
+            "80.60°"
+          ],
+          "distractors": [
+            "99.40°",
+            "74.20°",
+            "85.15°",
+            "68.40°",
+            "52.60°"
+          ],
+          "hint_steps": [
+            "In right △ABK (AB ⊥ BK, AB = BK = 18): AK = √(18² + 18²) = 18√2 ≈ 25.46 cm.",
+            "Apply Cosine Rule in △AKC: cos KÂC = (AK² + AC² − KC²) / (2 · AK · AC) = (648 + 1 620 − 43.97²) / (2 × 18√2 × 18√5).",
+            "cos KÂC ≈ 0.1633 → KÂC = 80.60°."
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "code": "SECTOR 04",
+      "name": "Boss Core: Euclidean Geometry",
+      "subtitle": "Conquer centre-angle theorems, cyclic quads, diameter converses, proportionality, area ratios, and tan-chord similarity (Q9–Q11).",
+      "focus": "Q9–Q11 · 41 Marks · 14 Tasks",
+      "puzzle_count": 14,
+      "time_limit_sec": 150,
+      "accent_hex": "#D95338",
+      "secondary_hex": "#B09555",
+      "is_boss": true,
+      "puzzles": [
+        {
+          "id": "p2-q9-1",
+          "category_label": "Circle Theorem · Centre Angle Proof",
+          "prompt_label": "Lock construction & key reason",
+          "equation_display": "Prove: TÔP = 2T̂KP  (centre O)",
+          "secondary_line": null,
+          "exam_ref": "Q9.1",
+          "marks": 5,
+          "context_note": null,
+          "diagram_id": "p2-q8-circle-thm",
+          "answers": [
+            "Draw KO produced",
+            "ext ∠ of △ & ∠s opp = radii"
+          ],
+          "distractors": [
+            "Draw chord TP",
+            "opp ∠s of cyclic quad",
+            "tan ⊥ radius",
+            "alt ∠s on ∥ chords"
+          ],
+          "hint_steps": [
+            "Construction: Draw line KO and produce to R, splitting K̂ into K̂₁, K̂₂ and exterior centre angles Ô₁, Ô₂.",
+            "In △KTO, OT = OK (radii) → T̂ = K̂₁ (∠s opp equal sides), so Ô₁ = T̂ + K̂₁ = 2K̂₁ (ext ∠ of △).",
+            "Similarly in △KPO, Ô₂ = 2K̂₂ → TÔP = Ô₁ + Ô₂ = 2(K̂₁ + K̂₂) = 2T̂KP."
+          ]
+        },
+        {
+          "id": "p2-q9-2-1",
+          "category_label": "Circle Rider · Centre Angle",
+          "prompt_label": "Determine size of Ô₂",
+          "equation_display": "Diameter PF , tangent FM , P̂ = 32°",
+          "secondary_line": null,
+          "exam_ref": "Q9.2.1",
+          "marks": 2,
+          "context_note": "O is the centre; PF is a diameter; FM is a tangent at F; OLM is a straight line.",
+          "diagram_id": "p2-q8-circle-thm-2",
+          "answers": [
+            "64°"
+          ],
+          "distractors": [
+            "32°",
+            "58°",
+            "116°",
+            "90°",
+            "128°"
+          ],
+          "hint_steps": [
+            "Arc LF subtends Ô₂ at the centre O and P̂ = 32° at the circumference.",
+            "Apply ∠ at centre = 2 × ∠ at circumference.",
+            "Ô₂ = 2 × 32° = 64°."
+          ]
+        },
+        {
+          "id": "p2-q9-2-2",
+          "category_label": "Circle Rider · Tangent & Radius",
+          "prompt_label": "Determine size of M̂",
+          "equation_display": "In △OFM: Ô₂ = 64°  and  FM tangent at F",
+          "secondary_line": null,
+          "exam_ref": "Q9.2.2",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p2-q8-circle-thm-2",
+          "answers": [
+            "26°"
+          ],
+          "distractors": [
+            "32°",
+            "58°",
+            "24°",
+            "36°",
+            "64°"
+          ],
+          "hint_steps": [
+            "Since FM is a tangent at F and OF is a radius: ÔFM = 90° (tan ⊥ radius).",
+            "In right-angled △OFM, Ô₂ = 64°.",
+            "Sum of ∠s in △OFM: M̂ = 180° − 90° − 64° = 26°."
+          ]
+        },
+        {
+          "id": "p2-q10-1",
+          "category_label": "Circle Geometry · Same Segment",
+          "prompt_label": "Determine size of Q̂TS",
+          "equation_display": "R̂VQ = 90°  ,  Q̂₂ = 35°  ,  Ŝ₁ = R̂",
+          "secondary_line": null,
+          "exam_ref": "Q10.1",
+          "marks": 3,
+          "context_note": "P, S, T, R, Q lie on the circle; chords QT and RS intersect at V with R̂VQ = 90°.",
+          "diagram_id": "p2-q10-circle-proof",
+          "answers": [
+            "55°"
+          ],
+          "distractors": [
+            "35°",
+            "45°",
+            "65°",
+            "70°",
+            "50°"
+          ],
+          "hint_steps": [
+            "In right-angled △QVR: R̂ = 180° − 90° − 35° = 55° (sum of ∠s in △).",
+            "Chord QS subtends both R̂ and Q̂TS at the circumference.",
+            "Therefore Q̂TS = R̂ = 55° (∠s in the same segment)."
+          ]
+        },
+        {
+          "id": "p2-q10-2",
+          "category_label": "Cyclic Quad · Parallel Chords",
+          "prompt_label": "Select proof step that PQ ∥ SR",
+          "equation_display": "Cyclic quad PQRS  with  R̂ = 55°  and  Ŝ₁ = R̂",
+          "secondary_line": null,
+          "exam_ref": "Q10.2",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p2-q10-circle-proof",
+          "answers": [
+            "SP̂Q + Ŝ₁ = 125° + 55° = 180°"
+          ],
+          "distractors": [
+            "SP̂Q = Ŝ₁ = 55° (alt ∠s)",
+            "Q̂₁ = Q̂₂ = 35° (equal chords)",
+            "SP̂Q + R̂ = 90° + 90° = 180°",
+            "Ŝ₂ = Q̂₂ = 35° (corresp ∠s)",
+            "P̂ = Q̂TS = 55° (ext ∠)"
+          ],
+          "hint_steps": [
+            "In cyclic quadrilateral PQRS, opposite angles are supplementary: SP̂Q = 180° − R̂ = 180° − 55° = 125°.",
+            "Given Ŝ₁ = R̂ = 55°.",
+            "Co-interior angles SP̂Q + Ŝ₁ = 125° + 55° = 180°, proving PQ ∥ SR (co-int ∠s supplementary)."
+          ]
+        },
+        {
+          "id": "p2-q10-3",
+          "category_label": "Circle Geometry · Diameter Converse",
+          "prompt_label": "Select angle & reason proving PT is diameter",
+          "equation_display": "PQ ∥ SR  and  R̂VQ = 90°",
+          "secondary_line": null,
+          "exam_ref": "Q10.3",
+          "marks": 2,
+          "context_note": null,
+          "diagram_id": "p2-q10-circle-proof",
+          "answers": [
+            "Q̂₁ = 90° · converse ∠ in semi-circle"
+          ],
+          "distractors": [
+            "Q̂₂ = 90° · ∠ in semi-circle",
+            "SP̂Q = 90° · opp ∠s cyclic quad",
+            "Q̂TS = 90° · tan ⊥ radius",
+            "Ŝ₁ = 90° · alt ∠s PQ ∥ SR",
+            "PT = QR · equal chords"
+          ],
+          "hint_steps": [
+            "Since PQ ∥ SR (from Q10.2) and QT is a transversal: Q̂₁ = V̂₁ = 90° (alt ∠s; PQ ∥ SR).",
+            "Thus chord PT subtends P̂QT = Q̂₁ = 90° at the circumference.",
+            "Therefore PT is a diameter of the circle (converse ∠ in a semi-circle)."
+          ]
+        },
+        {
+          "id": "p2-q11-1-1",
+          "category_label": "Proportionality · Parallel Line",
+          "prompt_label": "Write down the value of FD / CF",
+          "equation_display": "AD ∥ EF  ,  CG : GA = 3 : 2",
+          "secondary_line": null,
+          "exam_ref": "Q11.1.1",
+          "marks": 2,
+          "context_note": "B, D, F, C are collinear; BA produced to E with AD ∥ EF; CF = 2x and BC = 7x.",
+          "diagram_id": "p2-q9-proportion",
+          "answers": [
+            "2/3"
+          ],
+          "distractors": [
+            "3/2",
+            "2/5",
+            "3/5",
+            "2/7",
+            "5/7"
+          ],
+          "hint_steps": [
+            "Work in △CAD where GF ∥ AD (since EF ∥ AD).",
+            "By the Proportionality Theorem (line ∥ one side of △): FD / CF = GA / CG.",
+            "Since CG : GA = 3 : 2, FD / CF = 2/3."
+          ]
+        },
+        {
+          "id": "p2-q11-1-2",
+          "category_label": "Proportionality · Segment Ratio",
+          "prompt_label": "Determine numerical value of BA / EA",
+          "equation_display": "CF = 2x  ,  BC = 7x  ,  FD / CF = 2/3",
+          "secondary_line": null,
+          "exam_ref": "Q11.1.2",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": "p2-q9-proportion",
+          "answers": [
+            "11/4"
+          ],
+          "distractors": [
+            "5/2",
+            "7/2",
+            "15/4",
+            "11/15",
+            "3/2"
+          ],
+          "hint_steps": [
+            "FD = (2/3)CF = (2/3)(2x) = 4x/3.",
+            "BF = BC − CF = 7x − 2x = 5x, so BD = BF − FD = 5x − 4x/3 = 11x/3.",
+            "In △BEF with AD ∥ EF: BA / EA = BD / FD = (11x/3) / (4x/3) = 11/4."
+          ]
+        },
+        {
+          "id": "p2-q11-1-3",
+          "category_label": "Triangles · Area Ratio",
+          "prompt_label": "Find Area △GCF / Area GFDA",
+          "equation_display": "CG : CA = 3 : 5  ,  CF : CD = 3 : 5",
+          "secondary_line": null,
+          "exam_ref": "Q11.1.3",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": "p2-q11-circle-thm-1",
+          "answers": [
+            "9/16"
+          ],
+          "distractors": [
+            "9/25",
+            "3/5",
+            "16/25",
+            "3/2",
+            "4/9"
+          ],
+          "hint_steps": [
+            "CD = CF + FD = 2x + 4x/3 = 10x/3, so CF / CD = 2x / (10x/3) = 3/5 and CG / CA = 3/5.",
+            "Using the Area Rule at common angle Ĉ (or △GCF ∥∥∥ △ACD): Area △GCF / Area △ACD = (3/5)² = 9/25.",
+            "Let Area △GCF = 9k and Area △ACD = 25k → Area GFDA = 25k − 9k = 16k → ratio = 9/16."
+          ]
+        },
+        {
+          "id": "p2-q11-2-1",
+          "category_label": "Similarity Rider · Proportionality",
+          "prompt_label": "Select ratio proving PR = (PW · QR)/QE",
+          "equation_display": "In △PQR: W on PR , E on QR , WE ∥ PQ",
+          "secondary_line": null,
+          "exam_ref": "Q11.2.1",
+          "marks": 2,
+          "context_note": "Circle through P, Z, S, R; QV is tangent at S; secant QZER; chord PWR; WE ∥ PQ.",
+          "diagram_id": "p2-q11-circle-thm-2",
+          "answers": [
+            "PR / PW = QR / QE (prop thm)"
+          ],
+          "distractors": [
+            "PR / WR = QR / QE (prop thm)",
+            "PW / PR = QR / ER (tan-chord)",
+            "PQ / WE = PR / PW (prop thm)",
+            "PR / QR = QE / PW (∥∥∥ △s)",
+            "PW / WR = QZ / ZR (prop thm)"
+          ],
+          "hint_steps": [
+            "In △PQR, line segment WE is parallel to side PQ (given).",
+            "By the Proportionality Theorem (line ∥ one side of △): PR / PW = QR / QE.",
+            "Multiply both sides by PW: PR = (PW · QR) / QE."
+          ]
+        },
+        {
+          "id": "p2-q11-2-2",
+          "category_label": "Similarity · Side Proportion",
+          "prompt_label": "Deduce PQ² = RQ · QZ from similarity",
+          "equation_display": "Given: △PQZ ∥∥∥ △RQP",
+          "secondary_line": null,
+          "exam_ref": "Q11.2.2",
+          "marks": 1,
+          "context_note": null,
+          "diagram_id": "p2-q11-circle-thm-2",
+          "answers": [
+            "PQ / RQ = QZ / QP"
+          ],
+          "distractors": [
+            "PQ / QZ = RQ / RP",
+            "PZ / RP = QZ / QP",
+            "PQ / RP = RQ / QZ",
+            "PQ² = PZ · PR",
+            "QZ / RQ = PZ / QP"
+          ],
+          "hint_steps": [
+            "Match corresponding vertices in △PQZ ∥∥∥ △RQP.",
+            "Corresponding sides are proportional: PQ / RQ = QZ / QP (∥∥∥ △s).",
+            "Cross-multiply: PQ² = RQ · QZ."
+          ]
+        },
+        {
+          "id": "p2-q11-2-3",
+          "category_label": "Similarity · Tan-Chord Proof",
+          "prompt_label": "Key equal-angle step for △QSZ ∥∥∥ △QRS",
+          "equation_display": "QV is a tangent to circle PZSR at S",
+          "secondary_line": null,
+          "exam_ref": "Q11.2.3",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p2-q11-circle-thm-2",
+          "answers": [
+            "Ŝ₁ = R̂₂ (tan-chord thm)"
+          ],
+          "distractors": [
+            "Ŝ₁ = P̂ (∠s in same seg)",
+            "Q̂₁ = Q̂₂ (common angle)",
+            "Ŝ₂ = R̂₁ (tan-chord thm)",
+            "Ŝ₁ = 90° (tan ⊥ chord)",
+            "Ẑ = Ŝ (opp ∠s cyclic quad)"
+          ],
+          "hint_steps": [
+            "In △QSZ and △QRS: Q̂₂ is a common angle.",
+            "Since QV is a tangent at S and SZ is a chord, Ŝ₁ = R̂₂ (tan-chord theorem).",
+            "Remaining angles QẐS = QŜR are equal (sum of ∠s in △), so △QSZ ∥∥∥ △QRS (∠∠∠)."
+          ]
+        },
+        {
+          "id": "p2-q11-2-4",
+          "category_label": "Similarity · Equal Tangents/Segments",
+          "prompt_label": "Select identity proving PQ = QS",
+          "equation_display": "△QSZ ∥∥∥ △QRS  and  PQ² = QR · QZ",
+          "secondary_line": null,
+          "exam_ref": "Q11.2.4",
+          "marks": 3,
+          "context_note": null,
+          "diagram_id": "p2-q11-circle-thm-2",
+          "answers": [
+            "QS² = QR · QZ = PQ²"
+          ],
+          "distractors": [
+            "QS = QZ + ZS = PQ",
+            "PQ = QS (tangents from Q)",
+            "QS² = QE · QR = PQ²",
+            "QS / PZ = PQ / SR = 1",
+            "QS² = PR · PW = PQ²"
+          ],
+          "hint_steps": [
+            "From △QSZ ∥∥∥ △QRS (proved in Q11.2.3): QS / QR = QZ / QS → QS² = QR · QZ.",
+            "From Q11.2.2: PQ² = RQ · QZ = QR · QZ.",
+            "Therefore QS² = PQ², and since lengths > 0, PQ = QS."
+          ]
+        },
+        {
+          "id": "p2-q11-2-5",
+          "category_label": "Similarity · Synthesis Proof",
+          "prompt_label": "Final substitution proving PW formula",
+          "equation_display": "Prove: PW = (QE · PZ) / √(QR · QZ)",
+          "secondary_line": null,
+          "exam_ref": "Q11.2.5",
+          "marks": 4,
+          "context_note": null,
+          "diagram_id": "p2-q11-circle-thm-2",
+          "answers": [
+            "PW = (QE · PZ)/PQ , PQ = √(QR·QZ)"
+          ],
+          "distractors": [
+            "PW = (QR · PZ)/QE , QE = √(QR·QZ)",
+            "PW = (QE · QR)/PQ , PQ = QR·QZ",
+            "PW = (QZ · PZ)/PQ , PQ = √(QE·QR)",
+            "PW = (QE · WE)/PQ , PQ = √(QR·QZ)",
+            "PW = (QE · PZ)/QS , QS = QR + QZ"
+          ],
+          "hint_steps": [
+            "From △PQZ ∥∥∥ △RQP: PQ / QR = PZ / PR → PR = (QR · PZ) / PQ.",
+            "Equate with PR = (PW · QR) / QE from Q11.2.1: (PW · QR)/QE = (QR · PZ)/PQ → PW = (QE · PZ) / PQ.",
+            "From Q11.2.2, PQ² = QR · QZ → PQ = √(QR · QZ); substitute to get PW = (QE · PZ) / √(QR · QZ)."
+          ]
+        }
+      ]
+    }
+  ]
+}

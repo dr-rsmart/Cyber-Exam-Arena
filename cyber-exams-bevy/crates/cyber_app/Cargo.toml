@@ -1,0 +1,55 @@
+[package]
+name = "cyber_app"
+description = "Binary composition root wiring cyber_domain, cyber_platform, cyber_core, cyber_arena, and cyber_ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "cyber-exams"
+path = "src/main.rs"
+
+[features]
+default = []
+dev-tools = ["bevy/bevy_dev_tools"]
+dynamic_linking = ["bevy/dynamic_linking"]
+
+[dependencies]
+cyber_domain.workspace = true
+cyber_platform.workspace = true
+cyber_core.workspace = true
+cyber_arena.workspace = true
+cyber_ui.workspace = true
+tracing.workspace = true
+bevy = { workspace = true, features = [
+    "bevy_winit",
+    "bevy_window",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_pbr",
+    "bevy_ui",
+    "bevy_text",
+    "bevy_gizmos",
+    "bevy_picking",
+    "bevy_mesh_picking_backend",
+    "bevy_audio",
+    "bevy_state",
+    "bevy_asset",
+    "bevy_color",
+    "default_font",
+    "png",
+    "tonemapping_luts",
+] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+bevy = { workspace = true, features = ["multi_threaded"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+bevy = { workspace = true, features = ["x11"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+bevy = { workspace = true, features = ["webgl2"] }
+
+[lints]
+workspace = true

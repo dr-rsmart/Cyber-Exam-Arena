@@ -1,0 +1,8 @@
+{
+  "name": "Cyber-Exam Arena",
+  "description": "Cyber-Exam Arena — Interactive 3D exam arena platform. Mathematics Realm: The Quadratic City.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

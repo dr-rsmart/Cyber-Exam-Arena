@@ -1,0 +1,78 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cyber_domain",
+    "crates/cyber_platform",
+    "crates/cyber_core",
+    "crates/cyber_arena",
+    "crates/cyber_ui",
+    "crates/cyber_app",
+]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "MIT"
+authors = ["Cyber Exams Contributors"]
+
+[workspace.dependencies]
+bevy = { version = "0.15.3", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tracing = "0.1"
+resvg = "0.44"
+tiny-skia = "0.11"
+directories = "6.0"
+clap = { version = "4.5", features = ["derive"] }
+web-sys = { version = "0.3", features = [
+    "Window",
+    "Storage",
+    "Location",
+    "UrlSearchParams",
+    "AudioContext",
+    "AudioDestinationNode",
+    "OscillatorNode",
+    "OscillatorType",
+    "GainNode",
+    "AudioParam",
+    "BiquadFilterNode",
+    "BiquadFilterType",
+] }
+wasm-bindgen = "0.2"
+proptest = "1.6"
+
+# Internal workspace crates (strict one-way hexagonal DAG)
+cyber_domain = { path = "crates/cyber_domain" }
+cyber_platform = { path = "crates/cyber_platform" }
+cyber_core = { path = "crates/cyber_core" }
+cyber_arena = { path = "crates/cyber_arena" }
+cyber_ui = { path = "crates/cyber_ui" }
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+dbg_macro = "deny"
+all = { level = "warn", priority = -1 }
+
+# Enable minor optimizations in debug mode for workspace crates
+[profile.dev]
+opt-level = 1
+
+# Enable high optimizations for dependencies (especially Bevy) in debug mode
+[profile.dev.package."*"]
+opt-level = 3
+
+# Optimized native release profile
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# Size-optimized WebAssembly release profile
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+strip = "symbols"
+panic = "abort"

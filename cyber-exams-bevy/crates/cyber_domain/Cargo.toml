@@ -1,0 +1,19 @@
+[package]
+name = "cyber_domain"
+description = "Pure domain logic, campaign models, math engine, and state machine (zero Bevy dependencies)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

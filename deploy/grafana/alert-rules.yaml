@@ -1,0 +1,56 @@
+groups:
+  - name: cyber-exam-arena-abort-and-slo-alerts
+    interval: 15s
+    rules:
+      - alert: CyberExamArenaHighErrorRate
+        expr: >
+          (sum(rate(cyber_http_requests_total{status=~"5.."}[1m])) /
+           clamp_min(sum(rate(cyber_http_requests_total[1m])), 1)) > 0.05
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cyber-Exam Arena 5xx error rate exceeded 5% abort threshold"
+
+      - alert: CyberExamArenaP99LatencyBreach
+        expr: >
+          histogram_quantile(0.99, sum(rate(cyber_http_request_duration_ms_bucket[1m])) by (le)) > 3000
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cyber-Exam Arena p99 response latency exceeded 3000ms abort threshold"
+
+      - alert: CyberExamsPgPoolExhaustion
+        expr: cyber_pg_pool_connections{state="waiting"} > 5
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL connection pool has sustained waiting queries (>5)"
+
+      - alert: CyberExamsSseCapacityWarning
+        expr: (cyber_sse_clients_active / clamp_min(cyber_sse_clients_max, 1)) > 0.8
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Active SSE connections exceeded 80% of per-pod capacity"
+
+      - alert: CyberExamsHostMemoryAbort
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) > 0.90
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Host RAM exceeded 90% — abort stress run immediately"
+
+      - alert: CyberExamsHostCpuIoWaitAbort
+        expr: >
+          (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[1m]))) > 0.95
+          and avg(rate(node_cpu_seconds_total{mode="iowait"}[1m])) > 0.15
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Host CPU >95% with high %iowait — abort stress run immediately"

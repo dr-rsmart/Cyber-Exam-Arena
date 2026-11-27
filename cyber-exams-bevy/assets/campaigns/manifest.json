@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "campaigns": [
+    {
+      "id": "classic",
+      "aliases": [
+        "classic"
+      ],
+      "path": "campaigns/classic.json"
+    },
+    {
+      "id": "nsc-2025-p1",
+      "aliases": [
+        "p1",
+        "nsc-2025-p1"
+      ],
+      "path": "campaigns/nsc-2025-p1.json"
+    },
+    {
+      "id": "nsc-2025-p2",
+      "aliases": [
+        "p2",
+        "nsc-2025-p2"
+      ],
+      "path": "campaigns/nsc-2025-p2.json"
+    }
+  ]
+}
