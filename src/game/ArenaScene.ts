@@ -14,6 +14,7 @@ import {
   detectSoftwareWebGL,
   NODE_LAYOUT_POSITIONS,
   type ArenaBuildContext,
+  type ArenaRenderer,
   type ArenaSceneCallbacks,
   type ArenaSyncPayload,
   type EnergyNodeRig,
@@ -38,7 +39,7 @@ const _euler = new THREE.Euler();
 const _scale = new THREE.Vector3();
 const _color = new THREE.Color();
 
-export class ArenaScene {
+export class ArenaScene implements ArenaRenderer {
   private container: HTMLElement;
   private callbacks: ArenaSceneCallbacks;
   private isSoftwareGl: boolean;

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ShotOrigin } from '../game/arena/arenaTypes';
-import type { ArenaScene } from '../game/ArenaScene';
+import type { ArenaRenderer, ShotOrigin } from '../game/arena/arenaTypes';
 import { CyberAudioEngine } from '../game/audioEngine';
 import {
   fetchProfileProgressFromApi,
@@ -68,7 +67,7 @@ function mergeMasteryMonotonic(
 }
 
 export function useGameSession(
-  arenaRef: React.RefObject<ArenaScene | null>,
+  arenaRef: React.RefObject<ArenaRenderer | null>,
   activeProfileId: string | null = null,
 ) {
   const [gameState, setGameState] = useState<GameState>(() => {

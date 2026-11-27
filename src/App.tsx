@@ -4,7 +4,15 @@ import { ProfileSetupScreen, type AuthView } from './components/ProfileSetupScre
 import { StatusModal } from './components/StatusModal';
 import { TitleScreen } from './components/TitleScreen';
 import { WelcomeScreen } from './components/WelcomeScreen';
-import { ArenaScene } from './game/ArenaScene';
+import type { ArenaRenderer } from './game/arena/arenaTypes';
+import { MobileArenaCanvas } from './game/MobileArenaCanvas';
+
+function shouldUseMobileArena(): boolean {
+  if (typeof window === 'undefined') return false;
+  const coarsePointer =
+    typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  return window.innerWidth < 1024 || coarsePointer;
+}
 
 const LeaderboardModal = lazy(() =>
   import('./components/LeaderboardModal').then((m) => ({ default: m.LeaderboardModal })),
@@ -35,7 +43,7 @@ import { useGameSession } from './hooks/useGameSession';
 
 export default function App() {
   const canvasMountRef = useRef<HTMLDivElement | null>(null);
-  const arenaRef = useRef<ArenaScene | null>(null);
+  const arenaRef = useRef<ArenaRenderer | null>(null);
 
   const [hoveredSlot, setHoveredSlot] = useState<number | null>(null);
   const [deckHoveredSlot, setDeckHoveredSlot] = useState<number | null>(null);
@@ -194,25 +202,13 @@ export default function App() {
     arenaRef.current?.setExternalHoveredSlot(null);
   }, [gameState.puzzle.id, gameState.phase]);
 
-  // Mount Three.js ArenaScene exactly once
+  // Mount lightweight 2D MobileArenaCanvas on phones/touch devices (0 KB Three.js, 0 WebGL freeze),
+  // and lazy-load the full 3D Three.js ArenaScene after first paint on desktop (>= 1024px fine pointer).
   useEffect(() => {
     const container = canvasMountRef.current;
     if (!container) return;
 
-    try {
-      const arena = new ArenaScene(container, {
-        onNodeClick: (slotIdx) => fireRef.current(slotIdx),
-        onNodeHoverChange: (slotIdx) => setHoveredSlot(slotIdx),
-        onWebGLContextLost: () => {
-          reportTelemetry('webgl', 'error', 'WebGL context lost in ArenaScene');
-          setWebglError(true);
-        },
-        onWebGLContextRestored: () => {
-          reportTelemetry('webgl', 'info', 'WebGL context restored in ArenaScene');
-          setWebglError(false);
-        },
-      });
-      arenaRef.current = arena;
+    const syncCurrent = (arena: ArenaRenderer) => {
       arena.syncState({
         campaignId: stateRef.current.campaignId,
         phase: stateRef.current.phase,
@@ -221,17 +217,55 @@ export default function App() {
         nodeStatuses: stateRef.current.nodeStatuses,
         bossHp: stateRef.current.bossHp,
       });
+    };
 
+    if (shouldUseMobileArena()) {
+      const mobileArena = new MobileArenaCanvas(container);
+      arenaRef.current = mobileArena;
+      syncCurrent(mobileArena);
       return () => {
-        arena.dispose();
+        mobileArena.dispose();
         arenaRef.current = null;
       };
-    } catch (err) {
-      reportTelemetry('webgl', 'error', 'Failed to initialize Three.js ArenaScene', {
-        error: err instanceof Error ? err.message : String(err),
-      });
-      setWebglError(true);
     }
+
+    let cancelled = false;
+    let mountedArena: ArenaRenderer | null = null;
+    const rafId = window.requestAnimationFrame(() => {
+      void import('./game/ArenaScene')
+        .then(({ ArenaScene }) => {
+          if (cancelled || !canvasMountRef.current) return;
+          const arena = new ArenaScene(canvasMountRef.current, {
+            onNodeClick: (slotIdx) => fireRef.current(slotIdx),
+            onNodeHoverChange: (slotIdx) => setHoveredSlot(slotIdx),
+            onWebGLContextLost: () => {
+              reportTelemetry('webgl', 'error', 'WebGL context lost in ArenaScene');
+              setWebglError(true);
+            },
+            onWebGLContextRestored: () => {
+              reportTelemetry('webgl', 'info', 'WebGL context restored in ArenaScene');
+              setWebglError(false);
+            },
+          });
+          mountedArena = arena;
+          arenaRef.current = arena;
+          syncCurrent(arena);
+        })
+        .catch((err) => {
+          if (cancelled) return;
+          reportTelemetry('webgl', 'error', 'Failed to initialize Three.js ArenaScene', {
+            error: err instanceof Error ? err.message : String(err),
+          });
+          setWebglError(true);
+        });
+    });
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
+      mountedArena?.dispose();
+      arenaRef.current = null;
+    };
   }, [stateRef]);
 
   // Push discrete game state changes into Three.js ArenaScene
